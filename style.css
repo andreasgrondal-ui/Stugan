@@ -626,7 +626,7 @@ button {
 .map-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 780 / 800;
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
@@ -787,7 +787,7 @@ html[data-theme="dark"] .building-badge-bg {
 
 .building-badge-name {
   fill: #162019;
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 700;
   text-anchor: middle;
   dominant-baseline: central;
@@ -799,7 +799,7 @@ html[data-theme="dark"] .building-badge-name {
 }
 
 .building-badge-stat {
-  font-size: 21px;
+  font-size: 19px;
   font-weight: 700;
   text-anchor: middle;
   dominant-baseline: central;

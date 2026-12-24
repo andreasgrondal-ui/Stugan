@@ -471,8 +471,8 @@
         ? '✓ Klar'
         : `${stats.requiredDone}/${stats.requiredTotal}`;
 
-      const pillW = Math.max(138, labelText.length * 16 + 34);
-      const pillH = 66;
+      const pillW = Math.max(128, labelText.length * 14.5 + 30);
+      const pillH = 60;
 
       let badgeX = rect.cx + (building.labelOffset ? building.labelOffset.dx : 0);
       let badgeY = rect.cy + (building.labelOffset ? building.labelOffset.dy : 0);
@@ -492,13 +492,13 @@
         y: -pillH / 2,
         width: pillW,
         height: pillH,
-        rx: 16
+        rx: 15
       }));
 
       const nameEl = createSvgEl('text', {
         class: 'building-badge-name',
         x: 0,
-        y: -12
+        y: -11
       });
       nameEl.textContent = labelText;
       badgeGroup.appendChild(nameEl);
@@ -506,7 +506,7 @@
       const statEl = createSvgEl('text', {
         class: 'building-badge-stat',
         x: 0,
-        y: 15
+        y: 13
       });
       statEl.textContent = statText;
       badgeGroup.appendChild(statEl);
