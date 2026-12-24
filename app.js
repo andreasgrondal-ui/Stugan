@@ -10,6 +10,7 @@
   const STORAGE_KEY = 'stugan_hub_state_v1';
   const THEME_KEY = 'stugan_theme_v1';
   const SVG_NS = 'http://www.w3.org/2000/svg';
+  const CURRENT_VIEWBOX_KEY = `${CONFIG.map.viewBoxWidth}x${CONFIG.map.viewBoxHeight}`;
 
   const PRIORITY_META = {
     high: { label: 'Hög', rank: 0 },
@@ -56,6 +57,7 @@
       shutdown: {
         items: {} // itemId: { checked: bool, na: bool }
       },
+      calibrationViewBox: CURRENT_VIEWBOX_KEY,
       calibration: {}, // buildingId: { cx, cy, w, h, angle }
       inventory: (CONFIG.defaultInventory || []).map((item) => ({ ...item })),
       todos: (CONFIG.defaultTodos || []).map((t) => ({ ...t }))
@@ -67,12 +69,14 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return createDefaultState();
       const parsed = JSON.parse(raw);
+      const sameViewBox = parsed.calibrationViewBox === CURRENT_VIEWBOX_KEY;
       return {
         version: 2,
         shutdown: {
           items: (parsed.shutdown && parsed.shutdown.items) ? parsed.shutdown.items : {}
         },
-        calibration: parsed.calibration || {},
+        calibrationViewBox: CURRENT_VIEWBOX_KEY,
+        calibration: sameViewBox && parsed.calibration ? parsed.calibration : {},
         inventory: Array.isArray(parsed.inventory)
           ? parsed.inventory
           : (CONFIG.defaultInventory || []).map((item) => ({ ...item })),
@@ -476,8 +480,8 @@
         ? '✓ Klar'
         : `${stats.requiredDone}/${stats.requiredTotal}`;
 
-      const pillW = Math.max(122, labelText.length * 14 + 28);
-      const pillH = 56;
+      const pillW = Math.max(138, labelText.length * 16 + 34);
+      const pillH = 66;
 
       let badgeX = rect.cx + (building.labelOffset ? building.labelOffset.dx : 0);
       let badgeY = rect.cy + (building.labelOffset ? building.labelOffset.dy : 0);
@@ -497,13 +501,13 @@
         y: -pillH / 2,
         width: pillW,
         height: pillH,
-        rx: 14
+        rx: 16
       }));
 
       const nameEl = createSvgEl('text', {
         class: 'building-badge-name',
         x: 0,
-        y: -10
+        y: -12
       });
       nameEl.textContent = labelText;
       badgeGroup.appendChild(nameEl);
@@ -511,7 +515,7 @@
       const statEl = createSvgEl('text', {
         class: 'building-badge-stat',
         x: 0,
-        y: 13
+        y: 15
       });
       statEl.textContent = statText;
       badgeGroup.appendChild(statEl);
