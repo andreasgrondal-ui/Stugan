@@ -32,24 +32,29 @@
   --group-header-bg: #F8FAF8;
   --check-done-icon: #FFFFFF;
 
-  /* Statusfärger med hög kontrast för ljust läge & utomhusbruk */
-  --status-red: #B91C1C;
-  --status-red-strong: #DC2626;
-  --status-red-soft: #FEECEC;
-  --status-red-border: #F5B8B8;
-  --status-red-hover: #FDD8D8;
-  --status-red-banner-text: #991B1B;
+  /* Statusfärger – lugn nordisk palett (inte skrikig) */
+  --idle-text: #4B5964;
+  --idle-bg: #ECEFF2;
+  --idle-border: #CFD7DE;
+  --idle-dot: #B86458;
 
-  --status-yellow: #A16207;
-  --status-yellow-strong: #D97706;
-  --status-yellow-soft: #FEF5DC;
-  --status-yellow-border: #F3D17A;
-  --status-yellow-banner-text: #854D0E;
+  --status-red: #A84A3E;
+  --status-red-strong: #C06357;
+  --status-red-soft: #F9EFEF;
+  --status-red-border: #E5C5C1;
+  --status-red-hover: #F2DFDC;
+  --status-red-banner-text: #7F3930;
 
-  --status-green: #15803D;
-  --status-green-strong: #16A34A;
-  --status-green-soft: #E6F7EC;
-  --status-green-border: #9EDBB5;
+  --status-yellow: #9A5B08;
+  --status-yellow-strong: #D98A1A;
+  --status-yellow-soft: #FEF5DF;
+  --status-yellow-border: #EED08A;
+  --status-yellow-banner-text: #7C4706;
+
+  --status-green: #166F39;
+  --status-green-strong: #1B934A;
+  --status-green-soft: #E6F6EC;
+  --status-green-border: #A3D9B7;
   --status-green-banner-text: #14532D;
 
   /* Primär accent – skogsgrön */
@@ -132,13 +137,18 @@ html[data-theme="dark"] {
   --group-header-bg: rgba(255, 255, 255, 0.025);
   --check-done-icon: #0B140E;
 
-  /* Statusfärger med hög kontrast för mörkt läge */
-  --status-red: #F87171;
-  --status-red-strong: #EF4444;
-  --status-red-soft: rgba(239, 68, 68, 0.16);
-  --status-red-border: rgba(248, 113, 113, 0.42);
-  --status-red-hover: rgba(239, 68, 68, 0.26);
-  --status-red-banner-text: #FECACA;
+  /* Statusfärger – lugn palett för mörkt läge */
+  --idle-text: #C4CED8;
+  --idle-bg: rgba(148, 163, 184, 0.16);
+  --idle-border: rgba(148, 163, 184, 0.34);
+  --idle-dot: #D17B6E;
+
+  --status-red: #E08A7E;
+  --status-red-strong: #D17B6E;
+  --status-red-soft: rgba(209, 123, 110, 0.15);
+  --status-red-border: rgba(209, 123, 110, 0.38);
+  --status-red-hover: rgba(209, 123, 110, 0.24);
+  --status-red-banner-text: #F0C4BD;
 
   --status-yellow: #FBBF24;
   --status-yellow-strong: #F59E0B;
@@ -678,32 +688,32 @@ html[data-theme="dark"] .map-bg-img--dark {
 }
 
 .building-group.status-red .building-rect {
-  fill: rgba(220, 38, 38, 0.30);
-  stroke: #DC2626;
+  fill: rgba(184, 100, 88, 0.26);
+  stroke: #B86458;
 }
 
 .building-group.status-yellow .building-rect {
-  fill: rgba(217, 119, 6, 0.34);
-  stroke: #D97706;
+  fill: rgba(217, 138, 26, 0.32);
+  stroke: #D98A1A;
 }
 
 .building-group.status-green .building-rect {
-  fill: rgba(22, 163, 74, 0.32);
-  stroke: #16A34A;
+  fill: rgba(27, 147, 74, 0.30);
+  stroke: #1B934A;
 }
 
 html[data-theme="dark"] .building-group.status-red .building-rect {
-  fill: rgba(239, 68, 68, 0.34);
-  stroke: #FCA5A5;
+  fill: rgba(209, 123, 110, 0.28);
+  stroke: #D99287;
 }
 
 html[data-theme="dark"] .building-group.status-yellow .building-rect {
-  fill: rgba(245, 158, 11, 0.36);
+  fill: rgba(245, 158, 11, 0.34);
   stroke: #FCD34D;
 }
 
 html[data-theme="dark"] .building-group.status-green .building-rect {
-  fill: rgba(34, 197, 94, 0.36);
+  fill: rgba(34, 197, 94, 0.34);
   stroke: #86EFAC;
 }
 
@@ -728,9 +738,9 @@ html[data-theme="dark"] .building-badge-bg {
   fill: rgba(16, 19, 22, 0.90);
 }
 
-.building-group.status-red .building-badge-bg { stroke: #DC2626; }
-.building-group.status-yellow .building-badge-bg { stroke: #D97706; }
-.building-group.status-green .building-badge-bg { stroke: #16A34A; }
+.building-group.status-red .building-badge-bg { stroke: #B86458; }
+.building-group.status-yellow .building-badge-bg { stroke: #D98A1A; }
+.building-group.status-green .building-badge-bg { stroke: #1B934A; }
 .building-group.is-selected-cal .building-badge-bg { stroke: var(--info); }
 
 .building-badge-name {
@@ -754,12 +764,12 @@ html[data-theme="dark"] .building-badge-name {
   pointer-events: none;
 }
 
-.building-group.status-red .building-badge-stat { fill: #B91C1C; }
-.building-group.status-yellow .building-badge-stat { fill: #A16207; }
-.building-group.status-green .building-badge-stat { fill: #15803D; }
+.building-group.status-red .building-badge-stat { fill: #53616C; }
+.building-group.status-yellow .building-badge-stat { fill: #9A5B08; }
+.building-group.status-green .building-badge-stat { fill: #166F39; }
 .building-group.is-selected-cal .building-badge-stat { fill: #1D4ED8; }
 
-html[data-theme="dark"] .building-group.status-red .building-badge-stat { fill: #FCA5A5; }
+html[data-theme="dark"] .building-group.status-red .building-badge-stat { fill: #CBD5E1; }
 html[data-theme="dark"] .building-group.status-yellow .building-badge-stat { fill: #FDE68A; }
 html[data-theme="dark"] .building-group.status-green .building-badge-stat { fill: #86EFAC; }
 html[data-theme="dark"] .building-group.is-selected-cal .building-badge-stat { fill: #93C5FD; }
@@ -837,8 +847,9 @@ html[data-theme="dark"] .building-group.is-selected-cal .building-badge-stat { f
 }
 
 .building-quick-stat.red {
-  background: var(--status-red-soft);
-  color: var(--status-red);
+  background: var(--idle-bg);
+  color: var(--idle-text);
+  border: 1px solid var(--idle-border);
 }
 
 .building-quick-stat.yellow {
@@ -1808,9 +1819,9 @@ html[data-theme="dark"] .nav-badge {
 }
 
 .status-banner.red {
-  background: var(--status-red-soft);
-  border: 1px solid var(--status-red-border);
-  color: var(--status-red-banner-text);
+  background: var(--idle-bg);
+  border: 1px solid var(--idle-border);
+  color: var(--idle-text);
 }
 
 .status-banner.yellow {
