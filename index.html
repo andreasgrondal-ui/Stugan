@@ -15,7 +15,7 @@
   <title>Stugan – Avstängning &amp; To-Do</title>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=1.1" />
+  <link rel="stylesheet" href="style.css?v=1.2" />
 </head>
 <body>
   <div class="app-shell">
@@ -108,7 +108,16 @@
             <span class="legend-item"><span class="status-dot yellow"></span>Påbörjad</span>
             <span class="legend-item"><span class="status-dot green"></span>Klar</span>
           </div>
-          <span id="housesDoneSummary">0 / 5 hus klara</span>
+        </div>
+        <div class="progress-footer-row">
+          <span id="housesDoneSummary" class="houses-done-text">0 / 5 hus klara</span>
+          <button type="button" id="topResetSeasonBtn" class="reset-inline-btn" title="Nollställ avstängningen inför nästa säsong">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+            </svg>
+            <span>Nollställ säsong</span>
+          </button>
         </div>
       </section>
 
@@ -402,6 +411,15 @@
             <button type="button" class="seg-btn" data-house-phase="runda2">Runda 2</button>
           </div>
           <div id="houseChecklistContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <div id="houseResetRow" style="display:flex;justify-content:flex-end;padding-top:4px;">
+            <button type="button" id="resetHouseBtn" class="reset-inline-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10" />
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+              </svg>
+              <span>Nollställ detta hus</span>
+            </button>
+          </div>
         </div>
 
         <!-- Planlösnings-innehåll (förberett för framtida bilder) -->
@@ -551,10 +569,10 @@
         <button type="button" class="modal-close-btn" data-close-modal="resetSeasonModal" aria-label="Stäng">✕</button>
       </div>
       <div class="modal-body">
-        <p style="margin:0;font-size:0.92rem;color:var(--text-secondary);">
+        <p id="resetConfirmLead" style="margin:0;font-size:0.92rem;color:var(--text-secondary);">
           Detta rensar <strong>alla avbockningar och "Ej aktuellt"-markeringar</strong> för samtliga fem hus så att alla hus återställs till rött inför nästa säsong.
         </p>
-        <p style="margin:0;font-size:0.84rem;color:var(--text-muted);">
+        <p id="resetConfirmSub" style="margin:0;font-size:0.84rem;color:var(--text-muted);">
           Ditt lager, din To-Do-lista och eventuella kalibrerade kartkoordinater påverkas inte.
         </p>
         <div style="display:flex;gap:8px;margin-top:6px;">
@@ -568,7 +586,7 @@
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=1.1"></script>
-  <script src="app.js?v=1.1"></script>
+  <script src="config.js?v=1.2"></script>
+  <script src="app.js?v=1.2"></script>
 </body>
 </html>

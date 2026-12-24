@@ -9,7 +9,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '1.1',
+  appVersion: '1.2',
 
   // Tomtkartans bildfil och fasta SVG-koordinatsystem (matchar bildens pixlar: 864 x 1152)
   map: {

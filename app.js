@@ -367,6 +367,12 @@
     const remPill = document.getElementById('remainingCountPill');
     remPill.textContent = String(remaining);
     remPill.classList.toggle('is-done', remaining === 0);
+
+    const hasAnyProgress = Object.keys(state.shutdown.items).length > 0;
+    const topResetBtn = document.getElementById('topResetSeasonBtn');
+    if (topResetBtn) {
+      topResetBtn.classList.toggle('has-progress', hasAnyProgress);
+    }
   }
 
   // =========================================================================
@@ -660,6 +666,14 @@
 
     if (ui.houseInnerTab === 'checklist') {
       renderHouseChecklist(building);
+      const houseHasProgress = building.checklist.some((i) => {
+        const st = getItemState(i.id);
+        return st.checked || st.na;
+      });
+      const resetHouseBtn = document.getElementById('resetHouseBtn');
+      if (resetHouseBtn) {
+        resetHouseBtn.classList.toggle('has-progress', houseHasProgress);
+      }
     } else {
       renderHouseFloorplan(building);
     }
@@ -1291,7 +1305,54 @@
     reader.readAsText(file);
   }
 
-  function resetSeason() {
+  function openResetConfirmModal(buildingId) {
+    ui.pendingResetBuildingId = buildingId || null;
+    const titleEl = document.getElementById('resetSeasonModalTitle');
+    const leadEl = document.getElementById('resetConfirmLead');
+    const subEl = document.getElementById('resetConfirmSub');
+    const confirmBtn = document.getElementById('confirmResetSeasonBtn');
+
+    if (ui.pendingResetBuildingId) {
+      const b = getBuildingById(ui.pendingResetBuildingId);
+      if (!b) return;
+      const markedCount = b.checklist.filter((i) => {
+        const st = getItemState(i.id);
+        return st.checked || st.na;
+      }).length;
+      titleEl.textContent = `Nollställa ${b.name}?`;
+      leadEl.innerHTML = markedCount > 0
+        ? `Detta rensar <strong>${markedCount} ${markedCount === 1 ? 'markering' : 'markeringar'}</strong> i <strong>${escapeHtml(b.name)}</strong> så att huset återställs till rött.`
+        : `<strong>${escapeHtml(b.name)}</strong> är redan nollställt (0 avbockningar).`;
+      subEl.textContent = 'Övriga hus, ditt lager och din To-Do-lista påverkas inte.';
+      confirmBtn.textContent = 'Ja, nollställ huset';
+    } else {
+      const totalMarked = Object.keys(state.shutdown.items).length;
+      titleEl.textContent = 'Nollställa hela avstängningen?';
+      leadEl.innerHTML = totalMarked > 0
+        ? `Detta rensar <strong>alla avbockningar och "Ej aktuellt"-markeringar (${totalMarked} st)</strong> för samtliga fem hus så att alla hus återställs till rött inför nästa säsong.`
+        : 'Alla fem hus är redan nollställda (0 avbockningar).';
+      subEl.textContent = 'Ditt lager, din To-Do-lista och eventuella kalibrerade kartkoordinater påverkas inte.';
+      confirmBtn.textContent = 'Ja, nollställ allt';
+    }
+    openModal('resetSeasonModal');
+  }
+
+  function executeReset() {
+    if (ui.pendingResetBuildingId) {
+      const b = getBuildingById(ui.pendingResetBuildingId);
+      if (b) {
+        for (const item of b.checklist) {
+          delete state.shutdown.items[item.id];
+        }
+        saveState();
+        closeModal('resetSeasonModal');
+        renderAll();
+        showToast(`${b.name} är nollställt`);
+      }
+      ui.pendingResetBuildingId = null;
+      return;
+    }
+
     state.shutdown.items = {};
     saveState();
     closeModal('resetSeasonModal');
@@ -1614,10 +1675,14 @@
       fileInput.value = '';
     });
 
-    // Säsongsåterställning
-    document.getElementById('openResetSeasonBtn').addEventListener('click', () => openModal('resetSeasonModal'));
-    document.getElementById('settingsResetSeasonBtn').addEventListener('click', () => openModal('resetSeasonModal'));
-    document.getElementById('confirmResetSeasonBtn').addEventListener('click', resetSeason);
+    // Säsongsåterställning & nollställning av enskilt hus
+    document.getElementById('topResetSeasonBtn').addEventListener('click', () => openResetConfirmModal(null));
+    document.getElementById('openResetSeasonBtn').addEventListener('click', () => openResetConfirmModal(null));
+    document.getElementById('settingsResetSeasonBtn').addEventListener('click', () => openResetConfirmModal(null));
+    document.getElementById('resetHouseBtn').addEventListener('click', () => {
+      if (ui.openHouseId) openResetConfirmModal(ui.openHouseId);
+    });
+    document.getElementById('confirmResetSeasonBtn').addEventListener('click', executeReset);
 
     // Stäng modaler (knapp, bakgrundsklick & Escape)
     document.querySelectorAll('[data-close-modal]').forEach((btn) => {

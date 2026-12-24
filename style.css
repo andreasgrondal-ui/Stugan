@@ -377,6 +377,53 @@ button {
 .status-dot.yellow { background: var(--status-yellow-strong); }
 .status-dot.green { background: var(--status-green-strong); }
 
+.progress-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(51, 58, 68, 0.7);
+}
+
+.houses-done-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.reset-inline-btn {
+  min-height: 34px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.reset-inline-btn:hover {
+  background: var(--status-red-soft);
+  border-color: var(--status-red-border);
+  color: var(--status-red);
+}
+
+.reset-inline-btn.has-progress {
+  background: var(--status-red-soft);
+  border-color: var(--status-red-border);
+  color: var(--status-red);
+}
+
+.reset-inline-btn.has-progress:hover {
+  background: rgba(239, 68, 68, 0.26);
+}
+
 /* ==========================================================================
    Interactive Property Map (Image + SVG Overlay)
    ========================================================================== */
