@@ -9,7 +9,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '1.8',
+  appVersion: '1.9',
 
   // Tomtkartans bildfiler (ljust dagsljusläge & mörkt läge) och fasta SVG-koordinatsystem (864 x 1152)
   map: {
@@ -54,7 +54,14 @@ window.STUGA_CONFIG = {
       floorplanImage: '',
       floorplanNote: 'Planlösning för Storstugan (kök, toalett & pumphus med egen ingång bakom) kan läggas in via floorplanImage i config.js.',
       checklist: [
-        // Runda 1: Tömning
+        // Runda 1: Tömning (alla vattenledningar utgår från pumphuset)
+        {
+          id: 'st-r1-0',
+          phase: 'runda1',
+          zone: 'Pumphuset',
+          text: 'Först: Stäng av vattnet till bastuhuset (bryter även matningen vidare till Joakims stuga)',
+          optional: false
+        },
         {
           id: 'st-r1-1',
           phase: 'runda1',
@@ -111,6 +118,13 @@ window.STUGA_CONFIG = {
           text: 'Töm sopor, kompost och dra ur kontakter till kaffebryggare/småelektronik',
           optional: false
         },
+        {
+          id: 'st-r1-9',
+          phase: 'runda1',
+          zone: 'Under huset (sist vid tömning)',
+          text: 'Sist vid tömning: Öppna kranen mellan Storstugan och Bastuhuset (sitter under Storstugan, till vänster mitt under huset)',
+          optional: false
+        },
         // Runda 2: Slutkontroll & frostskydd
         {
           id: 'st-r2-1',
@@ -149,13 +163,6 @@ window.STUGA_CONFIG = {
         },
         // Valfria / Under huset
         {
-          id: 'st-opt-1',
-          phase: 'runda1',
-          zone: 'Under huset',
-          text: 'Öppna lägsta tappkran/dräneringsventil i krypgrunden under Storstugan',
-          optional: true
-        },
-        {
           id: 'st-opt-2',
           phase: 'runda2',
           zone: 'Under huset',
@@ -175,7 +182,14 @@ window.STUGA_CONFIG = {
       floorplanImage: '',
       floorplanNote: 'Planlösning för Bastuhuset (bastu, duschdel, kök & utedusch) kan läggas in via floorplanImage i config.js.',
       checklist: [
-        // Runda 1: Tömning
+        // Runda 1: Tömning (vattnet kommer från pumphuset och går vidare till Joakims stuga)
+        {
+          id: 'ba-r1-0',
+          phase: 'runda1',
+          zone: 'Förutsättning',
+          text: 'Först: Kontrollera att vattnet till bastuhuset är avstängt (från pumphuset – krävs innan tömning av Bastu och Joakims stuga)',
+          optional: false
+        },
         {
           id: 'ba-r1-1',
           phase: 'runda1',
@@ -340,12 +354,12 @@ window.STUGA_CONFIG = {
       floorplanImage: '',
       floorplanNote: 'Planlösning för Joakims stuga och utekök kan läggas in via floorplanImage i config.js.',
       checklist: [
-        // Runda 1: Tömning
+        // Runda 1: Tömning (kallvattnet till uteköket går via bastuhuset)
         {
           id: 'jo-r1-1',
           phase: 'runda1',
           zone: 'Utekök',
-          text: 'Stäng av kallvattnet till uteköket och koppla loss ev. slang/koppling',
+          text: 'Kontrollera att vattnet till bastuhuset är avstängt (vattnet hit går via bastuhuset) och koppla loss ev. slang',
           optional: false
         },
         {
@@ -405,12 +419,12 @@ window.STUGA_CONFIG = {
       floorplanImage: '',
       floorplanNote: 'Planlösning / hyllöversikt för Förrådet kan läggas in via floorplanImage i config.js.',
       checklist: [
-        // Runda 1: Tömning
+        // Runda 1: Tömning (matning från pumphuset)
         {
           id: 'fo-r1-1',
           phase: 'runda1',
           zone: 'Kallvattenkran',
-          text: 'Stäng av vattenmatningen till förrådet och koppla loss ev. trädgårdsslang',
+          text: 'Kontrollera att vattnet från pumphuset är avstängt och koppla loss ev. trädgårdsslang',
           optional: false
         },
         {

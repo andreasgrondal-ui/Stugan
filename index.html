@@ -49,20 +49,6 @@
       <div class="topbar-actions">
         <button
           type="button"
-          id="toggleCalibrationBtn"
-          class="icon-pill-btn"
-          aria-pressed="false"
-          title="Kalibrera byggnadernas positioner på kartan"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
-          </svg>
-          <span>Kalibrera</span>
-        </button>
-
-        <button
-          type="button"
           id="toggleThemeBtn"
           class="icon-pill-btn icon-only"
           aria-pressed="false"
@@ -570,6 +556,20 @@
         </div>
 
         <div class="settings-block">
+          <h3>Tomtkarta &amp; kalibrering</h3>
+          <p>Finjustera de fem byggnadernas placering, storlek och vinkel på tomtkartan eller byt plats mellan två hus.</p>
+          <div class="settings-btn-row">
+            <button type="button" id="openCalibrationFromSettingsBtn" class="btn btn-sm btn-secondary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+              </svg>
+              <span>Kalibrera tomtkarta</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-block">
           <h3>Export &amp; Import (JSON-backup)</h3>
           <p>Spara en säkerhetskopia av checklistestatus, lager, kalibrerade kartkoordinater och To-Do, eller för över till en annan mobil.</p>
           <div class="settings-btn-row">
@@ -589,7 +589,7 @@
 
         <div class="settings-block">
           <h3>Om appen</h3>
-          <p id="settingsVersionText">Stugan v1.7 • Lägg till på hemskärmen i Safari/Chrome för egen stugikon.</p>
+          <p id="settingsVersionText">Stugan v1.9 • Lägg till på hemskärmen i Safari/Chrome för egen stugikon.</p>
           <div class="settings-btn-row">
             <a href="https://andreasgrondal-ui.github.io/Matlistan/" target="_blank" rel="noopener" class="btn btn-sm btn-secondary">Öppna Matlistan ↗</a>
           </div>
@@ -625,7 +625,7 @@
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=1.7"></script>
-  <script src="app.js?v=1.7"></script>
+  <script src="config.js?v=1.9"></script>
+  <script src="app.js?v=1.9"></script>
 </body>
 </html>

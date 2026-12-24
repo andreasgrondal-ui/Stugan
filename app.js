@@ -312,13 +312,10 @@
   function renderChrome() {
     const titleEl = document.getElementById('topbarTitle');
     const subEl = document.getElementById('topbarSubtitle');
-    const calBtn = document.getElementById('toggleCalibrationBtn');
 
     if (ui.activeTab === 'shutdown') {
       titleEl.textContent = 'Stugan';
-      subEl.textContent = `${CONFIG.buildings.length} byggnader`;
-      calBtn.style.display = 'inline-flex';
-      calBtn.setAttribute('aria-pressed', String(ui.calibrationMode));
+      subEl.textContent = `Avstängning • ${CONFIG.buildings.length} byggnader`;
     } else {
       titleEl.textContent = 'To-Do';
       const outCount = state.inventory.filter((i) => i.status === 'out').length;
@@ -333,7 +330,6 @@
           ? 'Inga öppna uppgifter'
           : `${openCount} ${openCount === 1 ? 'öppen uppgift' : 'öppna uppgifter'}`;
       }
-      calBtn.style.display = 'none';
     }
 
     // Flikpaneler
@@ -1461,13 +1457,15 @@
       renderRemainingView();
     });
 
-    // Kalibreringsläge toggle
-    document.getElementById('toggleCalibrationBtn').addEventListener('click', () => {
-      ui.calibrationMode = !ui.calibrationMode;
-      if (ui.calibrationMode) {
-        ui.shutdownSubView = 'map';
-      }
+    // Kalibreringsläge (öppnas från Inställningar)
+    document.getElementById('openCalibrationFromSettingsBtn').addEventListener('click', () => {
+      ui.activeTab = 'shutdown';
+      ui.shutdownSubView = 'map';
+      ui.calibrationMode = true;
+      closeModal('settingsModal');
       renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Kalibreringsläge aktivt');
     });
 
     document.getElementById('closeCalibrationBtn').addEventListener('click', () => {
