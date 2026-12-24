@@ -9,7 +9,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '1.5',
+  appVersion: '1.6',
 
   // Tomtkartans bildfiler (ljust dagsljusläge & mörkt läge) och fasta SVG-koordinatsystem (864 x 1152)
   map: {
@@ -46,27 +46,34 @@ window.STUGA_CONFIG = {
       id: 'storstugan',
       name: 'Storstugan',
       shortName: 'Storstugan',
-      subtitle: 'Kök, toalett & brunnshus (egen ingång bakom)',
+      subtitle: 'Kök, toalett & pumphus (egen ingång bakom)',
       // Takets centrum, bredd, höjd och vinkel i grader
       mapRect: { cx: 472, cy: 738, w: 204, h: 126, angle: -5 },
       labelOffset: { dx: 0, dy: 0 },
       // Förberett för framtida planlösningsbild (t.ex. 'assets/plan-storstugan.png')
       floorplanImage: '',
-      floorplanNote: 'Planlösning för Storstugan (kök, toalett & brunnshusets ingång bakom) kan läggas in via floorplanImage i config.js.',
+      floorplanNote: 'Planlösning för Storstugan (kök, toalett & pumphus med egen ingång bakom) kan läggas in via floorplanImage i config.js.',
       checklist: [
         // Runda 1: Tömning
         {
           id: 'st-r1-1',
           phase: 'runda1',
-          zone: 'Brunnshuset',
-          text: 'Bryt strömmen / stäng av vattenpumpen i brunnshuset (egen ingång bakom Storstugan)',
+          zone: 'Pumphuset',
+          text: 'Bryt strömmen / stäng av vattenpumpen i pumphuset (egen ingång bakom Storstugan)',
           optional: false
         },
         {
           id: 'st-r1-2',
           phase: 'runda1',
-          zone: 'Brunnshuset',
-          text: 'Töm hydrofor / trycktank och öppna bottenventilen i brunnshuset',
+          zone: 'Pumphuset',
+          text: 'Töm hydroforen och öppna bottenventilen i pumphuset',
+          optional: false
+        },
+        {
+          id: 'st-r1-5',
+          phase: 'runda1',
+          zone: 'Pumphuset',
+          text: 'Slå av strömmen och töm varmvattenberedaren i pumphuset',
           optional: false
         },
         {
@@ -81,13 +88,6 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           zone: 'Kök',
           text: 'Öppna kökskranen (varmt & kallt) för att släppa ut tryck och tömma ledningarna',
-          optional: false
-        },
-        {
-          id: 'st-r1-5',
-          phase: 'runda1',
-          zone: 'Kök',
-          text: 'Töm varmvattenberedaren (om den försörjer Storstugan)',
           optional: false
         },
         {
@@ -116,7 +116,7 @@ window.STUGA_CONFIG = {
           id: 'st-r2-1',
           phase: 'runda2',
           zone: 'Toalett',
-          text: 'Häll frostskyddsmedel (miljövänlig glykol/spolarvätska) i WC-skål och handfatets vattenlås',
+          text: 'Häll frostskyddsmedel (spolarvätska/glykol) i WC-skål och handfatets vattenlås',
           optional: false
         },
         {
@@ -129,8 +129,8 @@ window.STUGA_CONFIG = {
         {
           id: 'st-r2-3',
           phase: 'runda2',
-          zone: 'Brunnshuset',
-          text: 'Slutkontroll i brunnshuset: helt avtappat, rätt ventilläge och lås dörren bakom huset',
+          zone: 'Pumphuset',
+          text: 'Slutkontroll i pumphuset (hydrofor & varmvattenberedare avtappade, rätt ventilläge), kolla brunnshålet utanför och lås pumphusdörren',
           optional: false
         },
         {
@@ -169,11 +169,11 @@ window.STUGA_CONFIG = {
       id: 'bastu',
       name: 'Bastu',
       shortName: 'Bastu',
-      subtitle: 'Bastu, kök, badrum & utedusch',
+      subtitle: 'Bastu, duschdel, kök & utedusch',
       mapRect: { cx: 252, cy: 530, w: 112, h: 114, angle: 5 },
       labelOffset: { dx: 0, dy: 0 },
       floorplanImage: '',
-      floorplanNote: 'Planlösning för Bastuhuset (bastu, kök, badrum & utedusch) kan läggas in via floorplanImage i config.js.',
+      floorplanNote: 'Planlösning för Bastuhuset (bastu, duschdel, kök & utedusch) kan läggas in via floorplanImage i config.js.',
       checklist: [
         // Runda 1: Tömning
         {
@@ -186,57 +186,64 @@ window.STUGA_CONFIG = {
         {
           id: 'ba-r1-2',
           phase: 'runda1',
-          zone: 'Badrum',
-          text: 'Öppna dusch- och handfatsblandare (varmt & kallt) och lägg ner duschslangen för dränering',
+          zone: 'Duschdel',
+          text: 'Öppna dusch- och handfatskran (varmt & kallt) och lägg ner duschslangen för dränering',
           optional: false
         },
         {
           id: 'ba-r1-3',
           phase: 'runda1',
-          zone: 'Badrum',
-          text: 'Töm varmvattenberedaren i bastuhuset / badrummet',
+          zone: 'Duschdel',
+          text: 'Töm varmvattenberedaren i duschdelen',
           optional: false
         },
         {
           id: 'ba-r1-4',
           phase: 'runda1',
-          zone: 'Kök',
-          text: 'Töm skåp och kyl samt öppna kökskranen (varmt & kallt) så ledningarna rinner ur',
+          zone: 'Bastu',
+          text: 'Öppna kallvattenkranen i bastun så röret rinner ur, töm hinkar och töm asklådan i bastuaggregatet',
           optional: false
         },
         {
           id: 'ba-r1-5',
           phase: 'runda1',
-          zone: 'Bastu',
-          text: 'Töm vattentunnor / hinkar och töm asklådan i bastuaggregatet',
+          zone: 'Kök',
+          text: 'Töm skåp och kyl samt öppna kökskranen (varmt & kallt) så ledningarna rinner ur',
           optional: false
         },
         // Runda 2: Slutkontroll & frostskydd
         {
           id: 'ba-r2-1',
           phase: 'runda2',
-          zone: 'Badrum',
-          text: 'Häll frostskyddsmedel i golvbrunn samt dusch- och handfatsvattenlås',
+          zone: 'Bastu',
+          text: 'Häll frostskyddsmedel i bastuns avlopp och kontrollera att kallvattenkranen står öppen',
           optional: false
         },
         {
           id: 'ba-r2-2',
           phase: 'runda2',
-          zone: 'Kök',
-          text: 'Häll frostskyddsmedel i kökets vattenlås',
+          zone: 'Duschdel',
+          text: 'Häll frostskyddsmedel i duschdelens avlopp (golvbrunn) och handfatets vattenlås',
           optional: false
         },
         {
           id: 'ba-r2-3',
+          phase: 'runda2',
+          zone: 'Kök',
+          text: 'Häll frostskyddsmedel i kökets avlopp / vattenlås',
+          optional: false
+        },
+        {
+          id: 'ba-r2-4',
           phase: 'runda2',
           zone: 'Utedusch',
           text: 'Slutkontroll utedusch: blandare öppen/dränerad och lösa delar inplockade',
           optional: false
         },
         {
-          id: 'ba-r2-4',
+          id: 'ba-r2-5',
           phase: 'runda2',
-          zone: 'Bastu',
+          zone: 'Allmänt',
           text: 'Slå av el/värme, kontrollera ventiler, stäng fönster och lås bastuhuset',
           optional: false
         },
@@ -245,7 +252,7 @@ window.STUGA_CONFIG = {
           id: 'ba-opt-1',
           phase: 'runda1',
           zone: 'Under huset',
-          text: 'Öppna avtappningsventil under bastuhuset och töm matarledning till utedusch/badrum',
+          text: 'Öppna avtappningsventil under bastuhuset och töm matarledning till utedusch/duschdel',
           optional: true
         },
         {
@@ -478,7 +485,7 @@ window.STUGA_CONFIG = {
   defaultTodos: [
     {
       id: 'todo-seed-1',
-      title: 'Kolla tätningslist på dörren till brunnshuset',
+      title: 'Kolla tätningslist på dörren till pumphuset',
       notes: 'Se till att den sluter tätt innan vintern.',
       tag: 'storstugan',
       priority: 'high',
