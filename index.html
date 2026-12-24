@@ -26,7 +26,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=1.5" />
+  <link rel="stylesheet" href="style.css?v=1.7" />
 </head>
 <body>
   <div class="app-shell">
@@ -130,16 +130,7 @@
             <span class="legend-item"><span class="status-dot yellow"></span>Påbörjad</span>
             <span class="legend-item"><span class="status-dot green"></span>Klar</span>
           </div>
-        </div>
-        <div class="progress-footer-row">
-          <span id="housesDoneSummary" class="houses-done-text">0 / 5 hus klara</span>
-          <button type="button" id="topResetSeasonBtn" class="reset-inline-btn" title="Nollställ avstängningen inför nästa säsong">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="1 4 1 10 7 10" />
-              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
-            </svg>
-            <span>Nollställ säsong</span>
-          </button>
+          <span id="housesDoneSummary">0 / 5 hus klara</span>
         </div>
       </section>
 
@@ -227,15 +218,21 @@
         <div id="buildingQuickGrid" class="building-chips-grid" aria-label="Snabbval byggnader"></div>
 
         <!-- Säsongsåterställning -->
-        <div style="display:flex;justify-content:center;padding-top:6px;">
-          <button type="button" id="openResetSeasonBtn" class="btn btn-sm btn-danger">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" id="openResetSeasonBtn" class="season-reset-card">
+          <span class="season-reset-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="1 4 1 10 7 10" />
               <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
             </svg>
-            <span>Nollställ inför nästa säsong</span>
-          </button>
-        </div>
+          </span>
+          <span class="season-reset-text">
+            <span class="season-reset-title">Nollställ inför nästa säsong</span>
+            <span class="season-reset-sub">Rensar avbockningar • Lager &amp; To-Do sparas</span>
+          </span>
+          <svg class="season-reset-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
       </section>
 
       <!-- DELVY B: Kvar att göra -->
@@ -582,17 +579,17 @@
           </div>
         </div>
 
-        <div class="settings-block season-box">
+        <div class="settings-block">
           <h3>Säsongshantering</h3>
           <p>Nollställer alla avbockade punkter och "Ej aktuellt"-markeringar i Stugavstängningen inför en ny säsong. Ditt lager, To-Do-lista och kalibrerade kartpositioner sparas.</p>
           <div class="settings-btn-row">
-            <button type="button" id="settingsResetSeasonBtn" class="btn btn-sm btn-danger">Nollställ avstängningen</button>
+            <button type="button" id="settingsResetSeasonBtn" class="btn btn-sm btn-secondary">Nollställ avstängningen</button>
           </div>
         </div>
 
         <div class="settings-block">
           <h3>Om appen</h3>
-          <p id="settingsVersionText">Stugan v1.3 • Lägg till på hemskärmen i Safari/Chrome för egen stugikon.</p>
+          <p id="settingsVersionText">Stugan v1.7 • Lägg till på hemskärmen i Safari/Chrome för egen stugikon.</p>
           <div class="settings-btn-row">
             <a href="https://andreasgrondal-ui.github.io/Matlistan/" target="_blank" rel="noopener" class="btn btn-sm btn-secondary">Öppna Matlistan ↗</a>
           </div>
@@ -619,7 +616,7 @@
         </p>
         <div style="display:flex;gap:8px;margin-top:6px;">
           <button type="button" class="btn btn-secondary" data-close-modal="resetSeasonModal" style="flex:1;">Avbryt</button>
-          <button type="button" id="confirmResetSeasonBtn" class="btn btn-danger-solid" style="flex:1.4;">Ja, nollställ allt</button>
+          <button type="button" id="confirmResetSeasonBtn" class="btn btn-primary" style="flex:1.4;">Ja, nollställ allt</button>
         </div>
       </div>
     </div>
@@ -628,7 +625,7 @@
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=1.6"></script>
-  <script src="app.js?v=1.6"></script>
+  <script src="config.js?v=1.7"></script>
+  <script src="app.js?v=1.7"></script>
 </body>
 </html>

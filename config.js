@@ -9,7 +9,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '1.6',
+  appVersion: '1.7',
 
   // Tomtkartans bildfiler (ljust dagsljusläge & mörkt läge) och fasta SVG-koordinatsystem (864 x 1152)
   map: {

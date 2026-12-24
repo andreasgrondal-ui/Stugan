@@ -1730,7 +1730,6 @@
     });
 
     // Säsongsåterställning & nollställning av enskilt hus
-    document.getElementById('topResetSeasonBtn').addEventListener('click', () => openResetConfirmModal(null));
     document.getElementById('openResetSeasonBtn').addEventListener('click', () => openResetConfirmModal(null));
     document.getElementById('settingsResetSeasonBtn').addEventListener('click', () => openResetConfirmModal(null));
     document.getElementById('resetHouseBtn').addEventListener('click', () => {
