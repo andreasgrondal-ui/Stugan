@@ -572,7 +572,7 @@ button {
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border);
-  background: #0F1315;
+  background: var(--surface);
   box-shadow: var(--shadow-md);
 }
 
@@ -593,6 +593,23 @@ button {
   object-fit: cover;
   display: block;
   pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.map-bg-img--light {
+  opacity: 1;
+}
+
+.map-bg-img--dark {
+  opacity: 0;
+}
+
+html[data-theme="dark"] .map-bg-img--light {
+  opacity: 0;
+}
+
+html[data-theme="dark"] .map-bg-img--dark {
+  opacity: 1;
 }
 
 .map-svg {
@@ -624,16 +641,31 @@ button {
 }
 
 .building-group.status-red .building-rect {
+  fill: rgba(220, 38, 38, 0.30);
+  stroke: #DC2626;
+}
+
+.building-group.status-yellow .building-rect {
+  fill: rgba(217, 119, 6, 0.34);
+  stroke: #D97706;
+}
+
+.building-group.status-green .building-rect {
+  fill: rgba(22, 163, 74, 0.32);
+  stroke: #16A34A;
+}
+
+html[data-theme="dark"] .building-group.status-red .building-rect {
   fill: rgba(239, 68, 68, 0.34);
   stroke: #FCA5A5;
 }
 
-.building-group.status-yellow .building-rect {
+html[data-theme="dark"] .building-group.status-yellow .building-rect {
   fill: rgba(245, 158, 11, 0.36);
   stroke: #FCD34D;
 }
 
-.building-group.status-green .building-rect {
+html[data-theme="dark"] .building-group.status-green .building-rect {
   fill: rgba(34, 197, 94, 0.36);
   stroke: #86EFAC;
 }
@@ -644,29 +676,37 @@ button {
 }
 
 .building-group.is-selected-cal .building-rect {
-  stroke: #60A5FA;
+  stroke: var(--info);
   stroke-width: 8;
   stroke-dasharray: 14 8;
-  fill: rgba(96, 165, 250, 0.30);
+  fill: rgba(59, 130, 246, 0.28);
 }
 
 .building-badge-bg {
-  fill: rgba(16, 19, 22, 0.90);
-  stroke-width: 3;
+  fill: rgba(255, 255, 255, 0.94);
+  stroke-width: 3.5;
 }
 
-.building-group.status-red .building-badge-bg { stroke: #EF4444; }
-.building-group.status-yellow .building-badge-bg { stroke: #F59E0B; }
-.building-group.status-green .building-badge-bg { stroke: #22C55E; }
-.building-group.is-selected-cal .building-badge-bg { stroke: #60A5FA; }
+html[data-theme="dark"] .building-badge-bg {
+  fill: rgba(16, 19, 22, 0.90);
+}
+
+.building-group.status-red .building-badge-bg { stroke: #DC2626; }
+.building-group.status-yellow .building-badge-bg { stroke: #D97706; }
+.building-group.status-green .building-badge-bg { stroke: #16A34A; }
+.building-group.is-selected-cal .building-badge-bg { stroke: var(--info); }
 
 .building-badge-name {
-  fill: #F8FAFC;
+  fill: #162019;
   font-size: 22px;
   font-weight: 700;
   text-anchor: middle;
   dominant-baseline: central;
   pointer-events: none;
+}
+
+html[data-theme="dark"] .building-badge-name {
+  fill: #F8FAFC;
 }
 
 .building-badge-stat {
@@ -677,10 +717,15 @@ button {
   pointer-events: none;
 }
 
-.building-group.status-red .building-badge-stat { fill: #FCA5A5; }
-.building-group.status-yellow .building-badge-stat { fill: #FDE68A; }
-.building-group.status-green .building-badge-stat { fill: #86EFAC; }
-.building-group.is-selected-cal .building-badge-stat { fill: #93C5FD; }
+.building-group.status-red .building-badge-stat { fill: #B91C1C; }
+.building-group.status-yellow .building-badge-stat { fill: #A16207; }
+.building-group.status-green .building-badge-stat { fill: #15803D; }
+.building-group.is-selected-cal .building-badge-stat { fill: #1D4ED8; }
+
+html[data-theme="dark"] .building-group.status-red .building-badge-stat { fill: #FCA5A5; }
+html[data-theme="dark"] .building-group.status-yellow .building-badge-stat { fill: #FDE68A; }
+html[data-theme="dark"] .building-group.status-green .building-badge-stat { fill: #86EFAC; }
+html[data-theme="dark"] .building-group.is-selected-cal .building-badge-stat { fill: #93C5FD; }
 
 /* Quick Building Strip beneath Map */
 .building-chips-grid {

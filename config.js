@@ -9,11 +9,13 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '1.3',
+  appVersion: '1.4',
 
-  // Tomtkartans bildfil och fasta SVG-koordinatsystem (matchar bildens pixlar: 864 x 1152)
+  // Tomtkartans bildfiler (ljust dagsljusläge & mörkt läge) och fasta SVG-koordinatsystem (864 x 1152)
   map: {
-    imageSrc: 'assets/tomtkarta.png',
+    imageSrc: 'assets/tomtkarta-light.jpg',
+    imageSrcLight: 'assets/tomtkarta-light.jpg',
+    imageSrcDark: 'assets/tomtkarta-dark.jpg',
     viewBoxWidth: 864,
     viewBoxHeight: 1152
   },
