@@ -671,6 +671,48 @@ html[data-theme="dark"] .map-bg-img--dark {
   cursor: crosshair;
 }
 
+.map-legend-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 11px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(22, 32, 25, 0.10);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text);
+  pointer-events: none;
+}
+
+html[data-theme="dark"] .map-legend-overlay {
+  background: rgba(18, 21, 25, 0.84);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+}
+
+.map-legend-overlay .legend-items {
+  gap: 10px;
+}
+
+.map-legend-overlay .status-dot {
+  width: 8px;
+  height: 8px;
+}
+
+.map-legend-done {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
 /* SVG Building Zones */
 .building-group {
   cursor: pointer;

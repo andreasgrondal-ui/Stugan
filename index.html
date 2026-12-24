@@ -26,7 +26,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=2.0" />
+  <link rel="stylesheet" href="style.css?v=2.1" />
 </head>
 <body>
   <div class="app-shell">
@@ -100,25 +100,6 @@
           <span id="remainingCountPill" class="seg-badge">0</span>
         </button>
       </div>
-
-      <!-- Total progress & färgförklaring -->
-      <section class="progress-card" aria-label="Övergripande status">
-        <div class="progress-top">
-          <span class="progress-label" id="overallProgressLabel">Obligatoriska punkter (Alla faser)</span>
-          <span class="progress-count" id="overallProgressCount">0 / 0</span>
-        </div>
-        <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallProgressBar">
-          <div class="progress-bar-fill" id="overallProgressFill"></div>
-        </div>
-        <div class="legend-row">
-          <div class="legend-items">
-            <span class="legend-item"><span class="status-dot red"></span>Ej påbörjad</span>
-            <span class="legend-item"><span class="status-dot yellow"></span>Påbörjad</span>
-            <span class="legend-item"><span class="status-dot green"></span>Klar</span>
-          </div>
-          <span id="housesDoneSummary">0 / 5 hus klara</span>
-        </div>
-      </section>
 
       <!-- Kalibreringspanel (visas endast i kalibreringsläge) -->
       <section id="calibrationPanel" class="calibration-panel" style="display: none;" aria-label="Kalibreringsläge">
@@ -197,6 +178,14 @@
               role="group"
               aria-label="Klickbara byggnader på tomtkartan"
             ></svg>
+            <div class="map-legend-overlay" aria-label="Färgförklaring för husstatus">
+              <div class="legend-items">
+                <span class="legend-item"><span class="status-dot red"></span>Ej påbörjad</span>
+                <span class="legend-item"><span class="status-dot yellow"></span>Påbörjad</span>
+                <span class="legend-item"><span class="status-dot green"></span>Klar</span>
+              </div>
+              <span id="housesDoneSummary" class="map-legend-done">0/5 klara</span>
+            </div>
           </div>
         </div>
 
@@ -625,7 +614,7 @@
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=2.0"></script>
-  <script src="app.js?v=2.0"></script>
+  <script src="config.js?v=2.1"></script>
+  <script src="app.js?v=2.1"></script>
 </body>
 </html>

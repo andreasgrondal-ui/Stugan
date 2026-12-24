@@ -9,7 +9,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '2.0',
+  appVersion: '2.1',
 
   // Tomtkartans bildfiler (tätt beskurna 750 x 750 runt de 5 husen) och fasta SVG-koordinatsystem
   map: {

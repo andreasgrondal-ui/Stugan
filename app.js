@@ -396,24 +396,15 @@
     }
 
     const remaining = Math.max(0, totalReq - totalDone);
-    const pct = totalReq > 0 ? Math.round((totalDone / totalReq) * 100) : 100;
 
-    const phaseDesc = ui.phaseFilter === 'all' ? 'Alla faser' : getPhaseLabel(ui.phaseFilter);
-    document.getElementById('overallProgressLabel').textContent = `Obligatoriska punkter (${phaseDesc})`;
-    document.getElementById('overallProgressCount').textContent = `${totalDone} / ${totalReq}`;
-    document.getElementById('overallProgressFill').style.width = `${pct}%`;
-    document.getElementById('overallProgressBar').setAttribute('aria-valuenow', String(pct));
-    document.getElementById('housesDoneSummary').textContent = `${housesDone} / ${CONFIG.buildings.length} hus klara`;
+    const housesDoneEl = document.getElementById('housesDoneSummary');
+    if (housesDoneEl) {
+      housesDoneEl.textContent = `${housesDone}/${CONFIG.buildings.length} klara`;
+    }
 
     const remPill = document.getElementById('remainingCountPill');
     remPill.textContent = String(remaining);
     remPill.classList.toggle('is-done', remaining === 0);
-
-    const hasAnyProgress = Object.keys(state.shutdown.items).length > 0;
-    const topResetBtn = document.getElementById('topResetSeasonBtn');
-    if (topResetBtn) {
-      topResetBtn.classList.toggle('has-progress', hasAnyProgress);
-    }
   }
 
   // =========================================================================
