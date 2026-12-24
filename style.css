@@ -1,8 +1,108 @@
 /* ==========================================================================
-   STUGAN – Mobile-first Dark Mode (High-Contrast Outdoor Legibility)
+   STUGAN – Mobile-first Light Mode (Normalläge) & Dark Mode
    ========================================================================== */
 
 :root {
+  color-scheme: light;
+  --bg: #F3F6F3;
+  --bg-elevated: #FFFFFF;
+  --surface: #ECF1EC;
+  --surface-hover: #E2E9E3;
+  --surface-active: #FFFFFF;
+  --border: #DCE3DD;
+  --border-strong: #BCC7BE;
+
+  --text: #162019;
+  --text-secondary: #48564D;
+  --text-muted: #67756C;
+
+  --topbar-bg: rgba(243, 246, 243, 0.92);
+  --topbar-border: rgba(203, 213, 205, 0.85);
+  --nav-bg: rgba(255, 255, 255, 0.96);
+  --brand-bg: linear-gradient(145deg, #1B5E3A 0%, #14492D 100%);
+  --brand-border: #14492D;
+  --brand-icon: #FFFFFF;
+
+  --seg-track-bg: #E5EBE6;
+  --seg-active-shadow: 0 1px 4px rgba(16, 24, 20, 0.10);
+  --seg-badge-bg: rgba(22, 32, 25, 0.08);
+  --track-bg: #E3EAE4;
+  --track-border: rgba(22, 32, 25, 0.06);
+  --divider-subtle: rgba(203, 213, 205, 0.72);
+  --group-header-bg: #F8FAF8;
+  --check-done-icon: #FFFFFF;
+
+  /* Statusfärger med hög kontrast för ljust läge & utomhusbruk */
+  --status-red: #B91C1C;
+  --status-red-strong: #DC2626;
+  --status-red-soft: #FEECEC;
+  --status-red-border: #F5B8B8;
+  --status-red-hover: #FDD8D8;
+  --status-red-banner-text: #991B1B;
+
+  --status-yellow: #A16207;
+  --status-yellow-strong: #D97706;
+  --status-yellow-soft: #FEF5DC;
+  --status-yellow-border: #F3D17A;
+  --status-yellow-banner-text: #854D0E;
+
+  --status-green: #15803D;
+  --status-green-strong: #16A34A;
+  --status-green-soft: #E6F7EC;
+  --status-green-border: #9EDBB5;
+  --status-green-banner-text: #14532D;
+
+  /* Primär accent – skogsgrön */
+  --accent: #1B5E3A;
+  --accent-fill: #1B5E3A;
+  --accent-fill-hover: #14492D;
+  --accent-soft: #E6F4EC;
+  --accent-border: #A8D5BA;
+
+  /* Kalibrering / sekundär infoaccent */
+  --info: #1D4ED8;
+  --info-soft: #EFF6FF;
+  --info-border: #93C5FD;
+  --cal-panel-bg: #EFF6FF;
+  --cal-title: #1E3A8A;
+  --cal-pill-active-text: #1E3A8A;
+  --cal-readout-bg: #FFFFFF;
+  --cal-readout-text: #1D4ED8;
+
+  /* Fas-taggar */
+  --phase1-text: #1D4ED8;
+  --phase1-border: #BFDBFE;
+  --phase1-bg: #EFF6FF;
+  --phase2-text: #92400E;
+  --phase2-border: #FDE68A;
+  --phase2-bg: #FFFBEB;
+  --optional-pill-text: #475569;
+  --na-row-bg: rgba(100, 116, 139, 0.06);
+  --na-badge-bg: rgba(100, 116, 139, 0.12);
+
+  /* Prioritet i To-Do */
+  --prio-high: #B91C1C;
+  --prio-medium: #A16207;
+  --prio-low: #475569;
+  --prio-low-bg: rgba(100, 116, 139, 0.12);
+
+  --inv-out-grad: linear-gradient(180deg, rgba(220, 38, 38, 0.06) 0%, var(--bg-elevated) 100%);
+  --modal-backdrop: rgba(15, 23, 18, 0.50);
+  --toast-bg: #162019;
+  --toast-text: #FFFFFF;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 3px rgba(16, 24, 20, 0.07);
+  --shadow-md: 0 12px 28px rgba(16, 24, 20, 0.16);
+
+  --nav-height: 68px;
+}
+
+html[data-theme="dark"] {
   color-scheme: dark;
   --bg: #14171A;
   --bg-elevated: #1C2025;
@@ -16,48 +116,79 @@
   --text-secondary: #B4BDC9;
   --text-muted: #848F9E;
 
-  /* Statusfärger med hög kontrast för mörkt läge & utomhusbruk */
+  --topbar-bg: rgba(20, 23, 26, 0.92);
+  --topbar-border: rgba(51, 58, 68, 0.7);
+  --nav-bg: rgba(20, 23, 26, 0.96);
+  --brand-bg: linear-gradient(145deg, #224436 0%, #192A24 100%);
+  --brand-border: rgba(52, 211, 153, 0.36);
+  --brand-icon: #34D399;
+
+  --seg-track-bg: #1C2025;
+  --seg-active-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  --seg-badge-bg: rgba(255, 255, 255, 0.1);
+  --track-bg: #121518;
+  --track-border: rgba(255, 255, 255, 0.05);
+  --divider-subtle: rgba(51, 58, 68, 0.65);
+  --group-header-bg: rgba(255, 255, 255, 0.025);
+  --check-done-icon: #0B140E;
+
+  /* Statusfärger med hög kontrast för mörkt läge */
   --status-red: #F87171;
   --status-red-strong: #EF4444;
   --status-red-soft: rgba(239, 68, 68, 0.16);
   --status-red-border: rgba(248, 113, 113, 0.42);
+  --status-red-hover: rgba(239, 68, 68, 0.26);
+  --status-red-banner-text: #FECACA;
 
   --status-yellow: #FBBF24;
   --status-yellow-strong: #F59E0B;
   --status-yellow-soft: rgba(245, 158, 11, 0.16);
   --status-yellow-border: rgba(251, 191, 36, 0.44);
+  --status-yellow-banner-text: #FEF3C7;
 
   --status-green: #4ADE80;
   --status-green-strong: #22C55E;
   --status-green-soft: rgba(34, 197, 94, 0.16);
   --status-green-border: rgba(74, 222, 128, 0.44);
+  --status-green-banner-text: #DCFCE7;
 
-  /* Primär accent – skogsgrön/smaragd som lirar med Matlistan & naturkartan */
   --accent: #34D399;
   --accent-fill: #1F6F4E;
   --accent-fill-hover: #268760;
   --accent-soft: rgba(52, 211, 153, 0.14);
   --accent-border: rgba(52, 211, 153, 0.36);
 
-  /* Kalibrering / sekundär infoaccent */
   --info: #60A5FA;
   --info-soft: rgba(96, 165, 250, 0.16);
   --info-border: rgba(96, 165, 250, 0.42);
+  --cal-panel-bg: #1A2330;
+  --cal-title: #BFDBFE;
+  --cal-pill-active-text: #DBEAFE;
+  --cal-readout-bg: rgba(15, 23, 42, 0.72);
+  --cal-readout-text: #93C5FD;
 
-  /* Prioritet i To-Do */
+  --phase1-text: #93C5FD;
+  --phase1-border: rgba(147, 197, 253, 0.25);
+  --phase1-bg: rgba(59, 130, 246, 0.12);
+  --phase2-text: #FCD34D;
+  --phase2-border: rgba(252, 211, 77, 0.28);
+  --phase2-bg: rgba(245, 158, 11, 0.12);
+  --optional-pill-text: #CBD5E1;
+  --na-row-bg: rgba(148, 163, 184, 0.05);
+  --na-badge-bg: rgba(148, 163, 184, 0.12);
+
   --prio-high: #F87171;
   --prio-medium: #FBBF24;
   --prio-low: #94A3B8;
+  --prio-low-bg: rgba(148, 163, 184, 0.14);
 
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  --radius-pill: 999px;
+  --inv-out-grad: linear-gradient(180deg, rgba(239, 68, 68, 0.08) 0%, var(--bg-elevated) 100%);
+  --modal-backdrop: rgba(5, 7, 10, 0.72);
+  --toast-bg: #2E353E;
+  --toast-text: #FFFFFF;
 
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32);
   --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.55);
-
-  --nav-height: 68px;
 }
 
 *,
@@ -125,12 +256,12 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   padding: calc(12px + env(safe-area-inset-top, 0px)) 2px 12px;
-  background: rgba(20, 23, 26, 0.92);
+  background: var(--topbar-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(51, 58, 68, 0.7);
+  border-bottom: 1px solid var(--topbar-border);
   margin: 0 -2px 12px;
 }
 
@@ -145,12 +276,12 @@ button {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(145deg, #224436 0%, #192A24 100%);
-  border: 1px solid var(--accent-border);
+  background: var(--brand-bg);
+  border: 1px solid var(--brand-border);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent);
+  color: var(--brand-icon);
   flex-shrink: 0;
 }
 
@@ -234,7 +365,7 @@ button {
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
   padding: 4px;
-  background: var(--bg-elevated);
+  background: var(--seg-track-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
 }
@@ -268,7 +399,7 @@ button {
 .seg-btn.is-active {
   background: var(--surface-active);
   color: var(--text);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--seg-active-shadow);
 }
 
 .seg-badge {
@@ -282,7 +413,7 @@ button {
   font-size: 0.74rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--seg-badge-bg);
   color: var(--text);
 }
 
@@ -303,6 +434,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 9px;
+  box-shadow: var(--shadow-sm);
 }
 
 .progress-top {
@@ -329,16 +461,16 @@ button {
   width: 100%;
   height: 9px;
   border-radius: var(--radius-pill);
-  background: #121518;
+  background: var(--track-bg);
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--track-border);
 }
 
 .progress-bar-fill {
   height: 100%;
   width: 0%;
   border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, #22C55E 0%, #4ADE80 100%);
+  background: linear-gradient(90deg, var(--status-green-strong) 0%, #4ADE80 100%);
   transition: width 0.25s ease;
 }
 
@@ -383,7 +515,7 @@ button {
   justify-content: space-between;
   gap: 10px;
   padding-top: 8px;
-  border-top: 1px solid rgba(51, 58, 68, 0.7);
+  border-top: 1px solid var(--divider-subtle);
 }
 
 .houses-done-text {
@@ -421,7 +553,7 @@ button {
 }
 
 .reset-inline-btn.has-progress:hover {
-  background: rgba(239, 68, 68, 0.26);
+  background: var(--status-red-hover);
 }
 
 /* ==========================================================================
@@ -636,7 +768,7 @@ button {
    ========================================================================== */
 
 .calibration-panel {
-  background: #1A2330;
+  background: var(--cal-panel-bg);
   border: 1px solid var(--info-border);
   border-radius: var(--radius-md);
   padding: 14px;
@@ -656,7 +788,7 @@ button {
   margin: 0;
   font-size: 0.95rem;
   font-weight: 700;
-  color: #BFDBFE;
+  color: var(--cal-title);
 }
 
 .calibration-hint {
@@ -685,7 +817,7 @@ button {
 .cal-pill.is-active {
   background: var(--info-soft);
   border-color: var(--info);
-  color: #DBEAFE;
+  color: var(--cal-pill-active-text);
 }
 
 .cal-readout {
@@ -693,9 +825,9 @@ button {
   font-size: 0.8rem;
   padding: 8px 10px;
   border-radius: var(--radius-sm);
-  background: rgba(15, 23, 42, 0.72);
+  background: var(--cal-readout-bg);
   border: 1px solid var(--border);
-  color: #93C5FD;
+  color: var(--cal-readout-text);
   word-break: break-word;
 }
 
@@ -801,7 +933,7 @@ button {
 
 .checklist-group-header {
   padding: 11px 14px;
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--group-header-bg);
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -836,7 +968,7 @@ button {
   align-items: flex-start;
   gap: 12px;
   padding: 12px 14px;
-  border-bottom: 1px solid rgba(51, 58, 68, 0.55);
+  border-bottom: 1px solid var(--divider-subtle);
   transition: background 0.15s ease;
 }
 
@@ -849,8 +981,8 @@ button {
 }
 
 .check-row.is-na {
-  opacity: 0.55;
-  background: rgba(148, 163, 184, 0.05);
+  opacity: 0.58;
+  background: var(--na-row-bg);
 }
 
 .check-box-btn {
@@ -871,7 +1003,7 @@ button {
 .check-row.is-done .check-box-btn {
   background: var(--status-green-strong);
   border-color: var(--status-green-strong);
-  color: #0B140E;
+  color: var(--check-done-icon);
 }
 
 .check-row.is-na .check-box-btn {
@@ -919,25 +1051,25 @@ button {
 }
 
 .meta-pill.phase-runda1 {
-  color: #93C5FD;
-  border-color: rgba(147, 197, 253, 0.25);
-  background: rgba(59, 130, 246, 0.12);
+  color: var(--phase1-text);
+  border-color: var(--phase1-border);
+  background: var(--phase1-bg);
 }
 
 .meta-pill.phase-runda2 {
-  color: #FCD34D;
-  border-color: rgba(252, 211, 77, 0.28);
-  background: rgba(245, 158, 11, 0.12);
+  color: var(--phase2-text);
+  border-color: var(--phase2-border);
+  background: var(--phase2-bg);
 }
 
 .meta-pill.is-optional {
-  color: #CBD5E1;
+  color: var(--optional-pill-text);
   border-style: dashed;
 }
 
 .meta-pill.is-na-badge {
   color: var(--text-muted);
-  background: rgba(148, 163, 184, 0.12);
+  background: var(--na-badge-bg);
 }
 
 .na-toggle-btn {
@@ -1167,7 +1299,7 @@ button {
 }
 
 .prio-pill.low {
-  background: rgba(148, 163, 184, 0.14);
+  background: var(--prio-low-bg);
   color: var(--prio-low);
 }
 
@@ -1198,11 +1330,11 @@ button {
 .restock-banner-title {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #FECACA;
+  color: var(--status-red-banner-text);
 }
 
 .restock-banner.is-warn .restock-banner-title {
-  color: #FEF3C7;
+  color: var(--status-yellow-banner-text);
 }
 
 .restock-banner-sub {
@@ -1219,11 +1351,12 @@ button {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  box-shadow: var(--shadow-sm);
 }
 
 .inv-card.status-out {
   border-color: var(--status-red-border);
-  background: linear-gradient(180deg, rgba(239, 68, 68, 0.08) 0%, var(--bg-elevated) 100%);
+  background: var(--inv-out-grad);
 }
 
 .inv-card.status-low {
@@ -1388,7 +1521,7 @@ button {
 }
 
 .btn-danger:hover {
-  background: rgba(239, 68, 68, 0.25);
+  background: var(--status-red-hover);
 }
 
 .btn-danger-solid {
@@ -1410,7 +1543,7 @@ button {
   right: 0;
   bottom: 0;
   z-index: 50;
-  background: rgba(20, 23, 26, 0.96);
+  background: var(--nav-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--border);
@@ -1464,13 +1597,17 @@ button {
   padding: 0 5px;
   border-radius: var(--radius-pill);
   background: var(--status-yellow-strong);
-  color: #111315;
+  color: #FFFFFF;
   font-size: 0.68rem;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-variant-numeric: tabular-nums;
+}
+
+html[data-theme="dark"] .nav-badge {
+  color: #111315;
 }
 
 /* ==========================================================================
@@ -1481,7 +1618,7 @@ button {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(5, 7, 10, 0.72);
+  background: var(--modal-backdrop);
   backdrop-filter: blur(4px);
   display: none;
   align-items: flex-end;
@@ -1585,19 +1722,19 @@ button {
 .status-banner.red {
   background: var(--status-red-soft);
   border: 1px solid var(--status-red-border);
-  color: #FECACA;
+  color: var(--status-red-banner-text);
 }
 
 .status-banner.yellow {
   background: var(--status-yellow-soft);
   border: 1px solid var(--status-yellow-border);
-  color: #FEF3C7;
+  color: var(--status-yellow-banner-text);
 }
 
 .status-banner.green {
   background: var(--status-green-soft);
   border: 1px solid var(--status-green-border);
-  color: #DCFCE7;
+  color: var(--status-green-banner-text);
 }
 
 /* Floorplan Placeholder / Viewer */
@@ -1688,8 +1825,8 @@ button {
   bottom: calc(var(--nav-height) + 16px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%) translateY(14px);
   z-index: 200;
-  background: #2E353E;
-  color: #FFFFFF;
+  background: var(--toast-bg);
+  color: var(--toast-text);
   border: 1px solid var(--border-strong);
   padding: 10px 16px;
   border-radius: var(--radius-pill);

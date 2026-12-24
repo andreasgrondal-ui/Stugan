@@ -8,6 +8,7 @@
   }
 
   const STORAGE_KEY = 'stugan_hub_state_v1';
+  const THEME_KEY = 'stugan_theme_v1';
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const PRIORITY_META = {
@@ -90,6 +91,46 @@
       console.error('Kunde inte spara till localStorage:', err);
       showToast('Kunde inte spara lokalt (fullt lagringsutrymme?)');
     }
+  }
+
+  function getSavedTheme() {
+    try {
+      return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  }
+
+  function applyTheme(theme, persist) {
+    const next = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    const meta = document.getElementById('themeColorMeta');
+    if (meta) {
+      meta.setAttribute('content', next === 'dark' ? '#14171A' : '#F3F6F3');
+    }
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (e) {}
+    }
+
+    const btn = document.getElementById('toggleThemeBtn');
+    const iconWrap = document.getElementById('themeIconWrap');
+    if (btn && iconWrap) {
+      const isDark = next === 'dark';
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.title = isDark ? 'Byt till ljust läge (normal)' : 'Byt till mörkt läge';
+      btn.setAttribute('aria-label', btn.title);
+      iconWrap.innerHTML = isDark
+        ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+        : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    }
+
+    document.querySelectorAll('#themeChoiceBar .seg-btn').forEach((choiceBtn) => {
+      const active = choiceBtn.dataset.themeChoice === next;
+      choiceBtn.classList.toggle('is-active', active);
+      choiceBtn.setAttribute('aria-selected', String(active));
+    });
   }
 
   // =========================================================================
@@ -275,7 +316,7 @@
 
     if (ui.activeTab === 'shutdown') {
       titleEl.textContent = 'Stugan';
-      subEl.textContent = `Avstängning • ${CONFIG.buildings.length} hus`;
+      subEl.textContent = `${CONFIG.buildings.length} byggnader`;
       calBtn.style.display = 'inline-flex';
       calBtn.setAttribute('aria-pressed', String(ui.calibrationMode));
     } else {
@@ -1188,7 +1229,7 @@
       if (todo.done) {
         checkBtn.style.background = 'var(--status-green-strong)';
         checkBtn.style.borderColor = 'var(--status-green-strong)';
-        checkBtn.style.color = '#0B140E';
+        checkBtn.style.color = 'var(--check-done-icon)';
       }
       checkBtn.addEventListener('click', () => {
         todo.done = !todo.done;
@@ -1658,7 +1699,20 @@
       showToast('Uppgift uppdaterad');
     });
 
-    // Inställningar & Backup
+    // Inställningar, tema & Backup
+    document.getElementById('toggleThemeBtn').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next, true);
+      showToast(next === 'dark' ? 'Mörkt läge aktiverat' : 'Ljust läge (normal) aktiverat');
+    });
+
+    document.querySelectorAll('#themeChoiceBar .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyTheme(btn.dataset.themeChoice, true);
+      });
+    });
+
     document.getElementById('openSettingsBtn').addEventListener('click', () => {
       document.getElementById('settingsVersionText').textContent =
         `Stugan v${CONFIG.appVersion} • Lägg till på hemskärmen i Safari/Chrome för egen stugikon.`;
@@ -1723,6 +1777,7 @@
   // =========================================================================
   // Initiering
   // =========================================================================
+  applyTheme(getSavedTheme(), false);
   populateTodoTagSelects();
   bindEvents();
   renderAll();

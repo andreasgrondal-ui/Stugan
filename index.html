@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#14171A" />
-  <meta name="description" content="Mobilanpassad verktygshubb i mörkt läge för stugavstängning med interaktiv tomtkarta och To-Do-lista för stugunderhåll." />
+  <meta name="theme-color" content="#F3F6F3" id="themeColorMeta" />
+  <meta name="description" content="Mobilanpassad verktygshubb för stugavstängning med interaktiv tomtkarta, lager och To-Do-lista för stugunderhåll." />
   <meta name="application-name" content="Stugan" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Stugan" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
@@ -15,7 +15,18 @@
   <title>Stugan – Avstängning &amp; To-Do</title>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=1.2" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('stugan_theme_v1');
+        var theme = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('themeColorMeta');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#14171A' : '#F3F6F3');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=1.3" />
 </head>
 <body>
   <div class="app-shell">
@@ -48,6 +59,17 @@
             <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
           </svg>
           <span>Kalibrera</span>
+        </button>
+
+        <button
+          type="button"
+          id="toggleThemeBtn"
+          class="icon-pill-btn icon-only"
+          aria-pressed="false"
+          aria-label="Växla mellan ljust och mörkt läge"
+          title="Byt till mörkt läge"
+        >
+          <span id="themeIconWrap" style="display:inline-flex;align-items:center;justify-content:center;" aria-hidden="true"></span>
         </button>
 
         <button
@@ -531,6 +553,19 @@
 
       <div class="modal-body">
         <div class="settings-block">
+          <h3>Utseende</h3>
+          <p>Välj mellan ljust normalläge (bra i dagsljus) eller mörkt läge.</p>
+          <div class="segmented-control cols-2" role="tablist" aria-label="Välj tema" id="themeChoiceBar">
+            <button type="button" class="seg-btn is-active" data-theme-choice="light" role="tab" aria-selected="true">
+              Ljust (Normal)
+            </button>
+            <button type="button" class="seg-btn" data-theme-choice="dark" role="tab" aria-selected="false">
+              Mörkt
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-block">
           <h3>Export &amp; Import (JSON-backup)</h3>
           <p>Spara en säkerhetskopia av checklistestatus, lager, kalibrerade kartkoordinater och To-Do, eller för över till en annan mobil.</p>
           <div class="settings-btn-row">
@@ -550,7 +585,7 @@
 
         <div class="settings-block">
           <h3>Om appen</h3>
-          <p id="settingsVersionText">Stugan v1.1 • Lägg till på hemskärmen i Safari/Chrome för egen stugikon.</p>
+          <p id="settingsVersionText">Stugan v1.3 • Lägg till på hemskärmen i Safari/Chrome för egen stugikon.</p>
           <div class="settings-btn-row">
             <a href="https://andreasgrondal-ui.github.io/Matlistan/" target="_blank" rel="noopener" class="btn btn-sm btn-secondary">Öppna Matlistan ↗</a>
           </div>
@@ -586,7 +621,7 @@
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=1.2"></script>
-  <script src="app.js?v=1.2"></script>
+  <script src="config.js?v=1.3"></script>
+  <script src="app.js?v=1.3"></script>
 </body>
 </html>
