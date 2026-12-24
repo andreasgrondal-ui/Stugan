@@ -362,7 +362,7 @@ button {
 
 .segmented-control {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   padding: 4px;
   background: var(--seg-track-bg);
@@ -371,7 +371,7 @@ button {
 }
 
 .segmented-control.cols-2 {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .seg-btn {
@@ -730,20 +730,25 @@ html[data-theme="dark"] .building-group.is-selected-cal .building-badge-stat { f
 /* Quick Building Strip beneath Map */
 .building-chips-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
+  width: 100%;
 }
 
 .building-quick-card {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 11px 12px;
+  padding: 10px 11px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   text-align: left;
+  box-shadow: var(--shadow-sm);
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
 }
 
@@ -763,12 +768,13 @@ html[data-theme="dark"] .building-group.is-selected-cal .building-badge-stat { f
 .building-quick-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex: 1;
   min-width: 0;
 }
 
 .building-quick-name {
-  font-size: 0.93rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--text);
   white-space: nowrap;
@@ -777,7 +783,7 @@ html[data-theme="dark"] .building-group.is-selected-cal .building-badge-stat { f
 }
 
 .building-quick-sub {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -1901,10 +1907,10 @@ html[data-theme="dark"] .nav-badge {
   }
 
   .building-chips-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .building-quick-card.full-span {
-    grid-column: span 1;
+    grid-column: 1 / -1;
   }
 }
