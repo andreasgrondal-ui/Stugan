@@ -1128,6 +1128,12 @@
         const dEntries = deptMap.get(dId);
         if (!dEntries || dEntries.length === 0) continue;
 
+        dEntries.sort((a, b) => {
+          const oa = typeof a.item.order === 'number' ? a.item.order : (a.item.phase === 'runda2' ? 90 : 50);
+          const ob = typeof b.item.order === 'number' ? b.item.order : (b.item.phase === 'runda2' ? 90 : 50);
+          return oa - ob;
+        });
+
         const dept = getDepartmentMeta(dId);
         const groupEl = createDepartmentSectionCard(dept, `${dEntries.length} kvar`);
 

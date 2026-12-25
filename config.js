@@ -10,7 +10,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '3.5',
+  appVersion: '3.6',
 
   // Tomtkartans bildfiler (balanserat beskurna 780 x 800 med plats för statusrad längst ner)
   map: {
@@ -122,6 +122,7 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 10,
           zone: 'Under huset (till höger)',
           text: 'Först: Stäng ballofixkranen för vattnet ned till bastustugan (sitter till höger under Storstugan – bryter även matningen vidare till Joakims stuga)',
           optional: false
@@ -131,8 +132,29 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 20,
           zone: 'Pumphuset',
           text: 'Bryt strömmen / stäng av vattenpumpen i pumphuset (egen ingång bakom Storstugan)',
+          optional: false
+        },
+        {
+          id: 'st-r1-4',
+          phase: 'runda1',
+          category: 'water',
+          department: 'vatten',
+          order: 30,
+          zone: 'Kök',
+          text: 'Öppna kökskranen (varmt & kallt) innan hydroforen töms för att släppa ut tryck och dränera ledningarna',
+          optional: false
+        },
+        {
+          id: 'st-r1-7',
+          phase: 'runda1',
+          category: 'water',
+          department: 'vatten',
+          order: 31,
+          zone: 'Toalett',
+          text: 'Öppna handfatskranen (varmt & kallt) innan hydroforen töms så rören dräneras',
           optional: false
         },
         {
@@ -140,8 +162,9 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 50,
           zone: 'Pumphuset (lägsta punkt)',
-          text: 'Töm hydroforen och öppna kallvattentömningen under hydroforen i pumphuset',
+          text: 'Töm hydroforen och öppna kallvattentömningen under hydroforen i pumphuset (efter att kranarna i Storstugan, Andreas stuga och Förråd är öppnade)',
           optional: false
         },
         {
@@ -149,6 +172,7 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 52,
           zone: 'Pumphuset (lägsta punkt)',
           text: 'Slå av strömmen och töm varmvattenberedaren via tömningskranen på sidan av beredaren i pumphuset (försörjer Storstugan & Andreas hus)',
           optional: false
@@ -158,26 +182,9 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 54,
           zone: 'Borrhålet (utomhus)',
           text: 'Töm ned vattnet i borrhålet (utomhus bakom pumphuset)',
-          optional: false
-        },
-        {
-          id: 'st-r1-4',
-          phase: 'runda1',
-          category: 'water',
-          department: 'vatten',
-          zone: 'Kök',
-          text: 'Öppna kökskranen (varmt & kallt) för att släppa ut tryck och tömma ledningarna',
-          optional: false
-        },
-        {
-          id: 'st-r1-7',
-          phase: 'runda1',
-          category: 'water',
-          department: 'vatten',
-          zone: 'Toalett',
-          text: 'Öppna handfatskranen (varmt & kallt) så rören dräneras',
           optional: false
         },
         {
@@ -185,6 +192,7 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 70,
           zone: 'Under huset (sist vid tömning)',
           text: 'Sist vid tömning: Öppna ballofixkranen mellan Storstugan och Bastustugan (sitter till höger under Storstugan)',
           optional: false
@@ -194,6 +202,7 @@ window.STUGA_CONFIG = {
           phase: 'runda2',
           category: 'water',
           department: 'vatten',
+          order: 90,
           zone: 'Toalett',
           text: 'Häll spolarvätska i handfatets vattenlås samt en skvätt i Separettens urinavlopp',
           optional: false
@@ -203,6 +212,7 @@ window.STUGA_CONFIG = {
           phase: 'runda2',
           category: 'water',
           department: 'vatten',
+          order: 90,
           zone: 'Kök',
           text: 'Häll spolarvätska i kökets diskho / vattenlås',
           optional: false
@@ -212,6 +222,7 @@ window.STUGA_CONFIG = {
           phase: 'runda2',
           category: 'water',
           department: 'vatten',
+          order: 95,
           zone: 'Pumphuset',
           text: 'Slutkontroll i pumphuset (hydrofor & varmvattenberedare avtappade, rätt ventilläge), kolla borrhålet bakom pumphuset och stäng pumphusdörren',
           optional: false
@@ -302,6 +313,7 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 15,
           zone: 'Förutsättning',
           text: 'Först: Kontrollera att vattnet till bastustugan är avstängt (ballofixkranen till höger under Storstugan – krävs innan tömning av Bastu och Joakims stuga)',
           optional: false
@@ -311,6 +323,7 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 36,
           zone: 'Utedusch',
           text: 'Stäng av vattnet till uteduschen, skruva loss duschslang och munstycke samt öppna blandaren',
           optional: false
@@ -320,17 +333,9 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 37,
           zone: 'Duschdel',
           text: 'Öppna dusch- och handfatskran (varmt & kallt) och lägg ner duschslangen för dränering',
-          optional: false
-        },
-        {
-          id: 'ba-r1-3',
-          phase: 'runda1',
-          category: 'water',
-          department: 'vatten',
-          zone: 'Duschdel',
-          text: 'Töm varmvattenberedaren i duschdelen',
           optional: false
         },
         {
@@ -338,6 +343,7 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 38,
           zone: 'Bastu',
           text: 'Öppna kallvattenkranen i bastun så röret rinner ur',
           optional: false
@@ -347,8 +353,19 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 39,
           zone: 'Kök',
           text: 'Öppna kökskranen (varmt & kallt) så ledningarna rinner ur',
+          optional: false
+        },
+        {
+          id: 'ba-r1-3',
+          phase: 'runda1',
+          category: 'water',
+          department: 'vatten',
+          order: 55,
+          zone: 'Duschdel',
+          text: 'Töm varmvattenberedaren i duschdelen',
           optional: false
         },
         {
@@ -356,6 +373,7 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 58,
           zone: 'Under huset (lägsta punkt)',
           text: 'Öppna lägsta punkten under bastun för tömning av kall- och varmvatten',
           optional: false
@@ -365,6 +383,7 @@ window.STUGA_CONFIG = {
           phase: 'runda2',
           category: 'water',
           department: 'vatten',
+          order: 91,
           zone: 'Bastu',
           text: 'Häll spolarvätska i bastuns avlopp och kontrollera att kallvattenkranen står öppen',
           optional: false
@@ -374,6 +393,7 @@ window.STUGA_CONFIG = {
           phase: 'runda2',
           category: 'water',
           department: 'vatten',
+          order: 91,
           zone: 'Duschdel',
           text: 'Häll spolarvätska i duschdelens golvbrunn, handfatets vattenlås samt en skvätt i Separettens urinavlopp',
           optional: false
@@ -383,6 +403,7 @@ window.STUGA_CONFIG = {
           phase: 'runda2',
           category: 'water',
           department: 'vatten',
+          order: 91,
           zone: 'Kök',
           text: 'Häll spolarvätska i kökets avlopp / vattenlås',
           optional: false
@@ -392,6 +413,7 @@ window.STUGA_CONFIG = {
           phase: 'runda2',
           category: 'water',
           department: 'vatten',
+          order: 95,
           zone: 'Utedusch',
           text: 'Slutkontroll utedusch: blandare öppen/dränerad och lösa delar inplockade',
           optional: false
@@ -482,8 +504,9 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 32,
           zone: 'Toalett',
-          text: 'Öppna handfatskranen (varmt & kallt) så ledningarna rinner ur',
+          text: 'Öppna handfatskranen (varmt & kallt) innan hydroforen töms så ledningarna rinner ur',
           optional: false
         },
         {
@@ -491,6 +514,7 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 56,
           zone: 'Under huset (lägsta punkt)',
           text: 'Öppna lägsta punkten under Andreas hus för tömning av kall- och varmvatten',
           optional: false
@@ -500,6 +524,7 @@ window.STUGA_CONFIG = {
           phase: 'runda2',
           category: 'water',
           department: 'vatten',
+          order: 92,
           zone: 'Toalett',
           text: 'Häll spolarvätska i handfatets vattenlås samt en skvätt i Separettens urinavlopp',
           optional: false
@@ -572,6 +597,7 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 40,
           zone: 'Utekök',
           text: 'Kontrollera att vattnet till bastustugan är avstängt (vattnet hit går via bastuhuset) och koppla loss ev. slang',
           optional: false
@@ -581,6 +607,7 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 41,
           zone: 'Utekök',
           text: 'Öppna kallvattenkranen i uteköket så röret töms helt',
           optional: false
@@ -590,6 +617,7 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 59,
           zone: 'Under altanen (lägsta punkt)',
           text: 'Öppna lägsta punkten under altanen på Joakims hus för tömning av kallvatten',
           optional: false
@@ -599,6 +627,7 @@ window.STUGA_CONFIG = {
           phase: 'runda2',
           category: 'water',
           department: 'vatten',
+          order: 93,
           zone: 'Utekök',
           text: 'Töm/frostsäkra ev. vattenlås eller avlopp vid uteköket och låt kranen stå öppen',
           optional: false
@@ -670,6 +699,7 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 33,
           zone: 'Kallvattenkran',
           text: 'Kontrollera att vattnet från pumphuset är avstängt och koppla loss ev. trädgårdsslang',
           optional: false
@@ -679,8 +709,9 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 34,
           zone: 'Kallvattenkran',
-          text: 'Öppna kallvattenkranen i förrådet så ledningen rinner ur helt',
+          text: 'Öppna kallvattenkranen i förrådet innan hydroforen töms så ledningen rinner ur helt',
           optional: false
         },
         {
@@ -688,6 +719,7 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           department: 'vatten',
+          order: 57,
           zone: 'Utsidan (lägsta punkt)',
           text: 'Öppna lägsta punkten på utsidan av förrådet (under kranen) för tömning av kallvatten',
           optional: false
@@ -697,6 +729,7 @@ window.STUGA_CONFIG = {
           phase: 'runda2',
           category: 'water',
           department: 'vatten',
+          order: 94,
           zone: 'Kallvattenkran',
           text: 'Dubbelkolla att kallvattenkranen står öppen/dränerad och att inget droppar',
           optional: false
