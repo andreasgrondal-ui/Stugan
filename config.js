@@ -10,7 +10,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '3.4',
+  appVersion: '3.5',
 
   // Tomtkartans bildfiler (balanserat beskurna 780 x 800 med plats för statusrad längst ner)
   map: {
@@ -271,7 +271,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'el_las',
           zone: 'Lilla sovrummet',
-          text: 'Stäng av elen helt i elcentralen i lilla sovrummet (bryter strömmen för alla hus under vintern)',
+          text: 'Slå av huvudbrytaren i elcentralen i lilla sovrummet (bryter strömmen för alla hus)',
           optional: false
         },
         {
@@ -445,6 +445,15 @@ window.STUGA_CONFIG = {
           optional: true
         },
         // --- EL & LÅSNING ---
+        {
+          id: 'ba-r2-7',
+          phase: 'runda2',
+          category: 'other',
+          department: 'el_las',
+          zone: 'Kök',
+          text: 'Ställ elcentralen i bastuhusets kök i frånläge',
+          optional: false
+        },
         {
           id: 'ba-r2-5',
           phase: 'runda2',
@@ -624,6 +633,15 @@ window.STUGA_CONFIG = {
           optional: true
         },
         // --- EL & LÅSNING ---
+        {
+          id: 'jo-r2-4',
+          phase: 'runda2',
+          category: 'other',
+          department: 'el_las',
+          zone: 'Elcentral',
+          text: 'Ställ elcentralen i Joakims stuga i frånläge',
+          optional: false
+        },
         {
           id: 'jo-r2-2',
           phase: 'runda2',
