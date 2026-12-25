@@ -9,7 +9,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '2.3',
+  appVersion: '2.4',
 
   // Tomtkartans bildfiler (balanserat beskurna 780 x 800 med plats för statusrad längst ner)
   map: {
@@ -80,7 +80,14 @@ window.STUGA_CONFIG = {
           id: 'st-r1-5',
           phase: 'runda1',
           zone: 'Pumphuset (lägsta punkt)',
-          text: 'Slå av strömmen och töm varmvattenberedaren via tömningskranen på sidan av beredaren i pumphuset',
+          text: 'Slå av strömmen och töm varmvattenberedaren via tömningskranen på sidan av beredaren i pumphuset (försörjer Storstugan & Andreas hus)',
+          optional: false
+        },
+        {
+          id: 'st-r1-10',
+          phase: 'runda1',
+          zone: 'Borrhålet (utomhus)',
+          text: 'Töm ned vattnet i själva borrhålet (sitter utomhus rakt bakom pumphuset)',
           optional: false
         },
         {
@@ -144,7 +151,7 @@ window.STUGA_CONFIG = {
           id: 'st-r2-3',
           phase: 'runda2',
           zone: 'Pumphuset',
-          text: 'Slutkontroll i pumphuset (hydrofor & varmvattenberedare avtappade, rätt ventilläge), kolla brunnshålet utanför och lås pumphusdörren',
+          text: 'Slutkontroll i pumphuset (hydrofor & varmvattenberedare avtappade, rätt ventilläge), kolla borrhålet rakt bakom pumphuset och lås pumphusdörren',
           optional: false
         },
         {
