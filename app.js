@@ -1327,7 +1327,7 @@
         ui.remainingCheckedOpen = !ui.remainingCheckedOpen;
         renderRemainingView();
       },
-      { showBuilding: true, showDepartment: true, showZone: false, showPhase: false }
+      { showBuilding: true, showDepartment: true, showZone: true, showPhase: false }
     );
   }
 
