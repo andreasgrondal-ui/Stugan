@@ -1080,6 +1080,7 @@ html[data-theme="dark"] .building-group.is-selected-cal .building-badge-stat { f
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
+  box-shadow: var(--shadow-sm);
 }
 
 .checklist-group-header {
@@ -1094,18 +1095,102 @@ html[data-theme="dark"] .building-group.is-selected-cal .building-badge-stat { f
 
 .checklist-group-title {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 700;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  min-width: 0;
+}
+
+.checklist-group-title-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Avdelningsbrickor (samma tydliga avdelningskänsla som i Matlistan) */
+.dept-icon-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dept-icon-badge.dept-vatten {
+  background: #E8F3FE;
+  border-color: #B8D8FA;
+  color: #1E6BB8;
+}
+
+.dept-icon-badge.dept-toalett {
+  background: #E5F7FA;
+  border-color: #B2E4EE;
+  color: #0F7A8C;
+}
+
+.dept-icon-badge.dept-sopor {
+  background: #FEF3E2;
+  border-color: #F7D7A8;
+  color: #B86B11;
+}
+
+.dept-icon-badge.dept-skadedjur {
+  background: #F3E8FF;
+  border-color: #D8B4FE;
+  color: #7E22CE;
+}
+
+.dept-icon-badge.dept-el_las {
+  background: #E6F5EC;
+  border-color: #B5DFC5;
+  color: #1A7A43;
+}
+
+html[data-theme="dark"] .dept-icon-badge.dept-vatten {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.32);
+  color: #7DD3FC;
+}
+
+html[data-theme="dark"] .dept-icon-badge.dept-toalett {
+  background: rgba(45, 212, 191, 0.14);
+  border-color: rgba(45, 212, 191, 0.30);
+  color: #5EEAD4;
+}
+
+html[data-theme="dark"] .dept-icon-badge.dept-sopor {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.30);
+  color: #FCD34D;
+}
+
+html[data-theme="dark"] .dept-icon-badge.dept-skadedjur {
+  background: rgba(192, 132, 252, 0.14);
+  border-color: rgba(192, 132, 252, 0.32);
+  color: #D8B4FE;
+}
+
+html[data-theme="dark"] .dept-icon-badge.dept-el_las {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.30);
+  color: #6EE7B7;
 }
 
 .checklist-group-meta {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
   font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
 }
 
 .checklist-items {
@@ -1172,6 +1257,7 @@ html[data-theme="dark"] .building-group.is-selected-cal .building-badge-stat { f
 .check-text {
   font-size: 0.95rem;
   font-weight: 500;
+  line-height: 1.4;
   color: var(--text);
   overflow-wrap: break-word;
   word-break: normal;
@@ -1181,6 +1267,33 @@ html[data-theme="dark"] .building-group.is-selected-cal .building-badge-stat { f
 .check-row.is-na .check-text {
   text-decoration: line-through;
   color: var(--text-secondary);
+}
+
+/* Lugn, ren sekundärrad under aktiviteten (inga röriga taggar) */
+.check-sub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.check-sub-text {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.35;
+  min-width: 0;
+}
+
+.check-sub-opt {
+  color: var(--optional-pill-text);
+  font-weight: 600;
+}
+
+.check-sub-na {
+  color: var(--text-secondary);
+  font-weight: 600;
 }
 
 .check-meta-row {

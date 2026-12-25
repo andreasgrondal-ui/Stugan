@@ -34,7 +34,7 @@
     categoryFilter: 'all',       // 'all' | 'water' | 'other'
     phaseFilter: 'all',          // 'all' | 'runda1' | 'runda2'
     shutdownSubView: 'map',      // 'map' | 'remaining'
-    remainingGroupBy: 'building',// 'building' | 'phase'
+    remainingGroupBy: 'department', // 'department' | 'building' | 'phase'
     showOptionalInRemaining: false,
     remainingCheckedOpen: false,
     calibrationMode: false,
@@ -214,6 +214,48 @@
     if (catId === 'water') return 'Vatten';
     if (catId === 'other') return 'Övrigt';
     return 'Alla';
+  }
+
+  function getDepartments() {
+    if (Array.isArray(CONFIG.departments) && CONFIG.departments.length > 0) {
+      return CONFIG.departments;
+    }
+    return [
+      { id: 'vatten', label: 'Vatten & avlopp', category: 'water', iconSvg: '' },
+      { id: 'el_las', label: 'Övrigt', category: 'other', iconSvg: '' }
+    ];
+  }
+
+  function getItemDepartmentId(item) {
+    if (item && item.department) return item.department;
+    return (item && item.category === 'water') ? 'vatten' : 'el_las';
+  }
+
+  function getDepartmentMeta(deptId) {
+    const depts = getDepartments();
+    const found = depts.find((d) => d.id === deptId);
+    if (found) return found;
+    return {
+      id: deptId || 'el_las',
+      label: 'Övrigt',
+      category: 'other',
+      iconSvg: depts[depts.length - 1] ? depts[depts.length - 1].iconSvg : ''
+    };
+  }
+
+  function createDepartmentSectionCard(dept, countLabel) {
+    const groupEl = document.createElement('section');
+    groupEl.className = 'checklist-group';
+    groupEl.innerHTML = `
+      <div class="checklist-group-header">
+        <h3 class="checklist-group-title">
+          <span class="dept-icon-badge dept-${escapeHtml(dept.id)}" aria-hidden="true">${dept.iconSvg || ''}</span>
+          <span class="checklist-group-title-text">${escapeHtml(dept.label)}</span>
+        </h3>
+        <span class="checklist-group-meta">${escapeHtml(countLabel)}</span>
+      </div>
+    `;
+    return groupEl;
   }
 
   function getFilteredChecklist(building, phaseFilter, categoryFilter) {
@@ -777,10 +819,11 @@
       ul.className = 'checklist-items';
       for (const entry of checkedEntries) {
         ul.appendChild(buildChecklistRow(entry.item, {
-          showBuildingBadge: Boolean(rowOpts && rowOpts.showBuildingBadge),
+          showBuilding: Boolean(rowOpts && rowOpts.showBuilding),
           buildingName: entry.buildingName || '',
-          showZoneBadge: Boolean(rowOpts && rowOpts.showZoneBadge),
-          showCategoryBadge: Boolean(rowOpts && rowOpts.showCategoryBadge)
+          showDepartment: Boolean(rowOpts && rowOpts.showDepartment),
+          showZone: Boolean(rowOpts && rowOpts.showZone),
+          showPhase: Boolean(rowOpts && rowOpts.showPhase)
         }));
       }
       body.appendChild(ul);
@@ -819,8 +862,6 @@
       }
     }
 
-    const showCategoryBadge = ui.houseCategoryFilter === 'all';
-
     if (activeItems.length === 0) {
       container.innerHTML = `
         <div class="empty-state">
@@ -834,36 +875,33 @@
         </div>
       `;
     } else {
-      // Gruppera återstående punkter per zon i ursprunglig ordning
-      const zoneOrder = [];
-      const zoneMap = new Map();
+      // Gruppera efter avdelningar/kategorier i fast ordning (som i Matlistan)
+      const deptOrder = getDepartments().map((d) => d.id);
+      const deptMap = new Map();
       for (const item of activeItems) {
-        const z = item.zone || 'Allmänt';
-        if (!zoneMap.has(z)) {
-          zoneOrder.push(z);
-          zoneMap.set(z, []);
+        const dId = getItemDepartmentId(item);
+        if (!deptMap.has(dId)) {
+          deptMap.set(dId, []);
+          if (!deptOrder.includes(dId)) deptOrder.push(dId);
         }
-        zoneMap.get(z).push(item);
+        deptMap.get(dId).push(item);
       }
 
-      for (const zone of zoneOrder) {
-        const zoneItems = zoneMap.get(zone);
-        const groupEl = document.createElement('section');
-        groupEl.className = 'checklist-group';
+      for (const dId of deptOrder) {
+        const deptItems = deptMap.get(dId);
+        if (!deptItems || deptItems.length === 0) continue;
 
-        groupEl.innerHTML = `
-          <div class="checklist-group-header">
-            <h3 class="checklist-group-title">${escapeHtml(zone)}</h3>
-            <span class="checklist-group-meta">${zoneItems.length} kvar</span>
-          </div>
-        `;
+        const dept = getDepartmentMeta(dId);
+        const groupEl = createDepartmentSectionCard(dept, `${deptItems.length} kvar`);
 
         const ul = document.createElement('ul');
         ul.className = 'checklist-items';
-        for (const item of zoneItems) {
+        for (const item of deptItems) {
           ul.appendChild(buildChecklistRow(item, {
-            showBuildingBadge: false,
-            showCategoryBadge
+            showBuilding: false,
+            showDepartment: false,
+            showZone: true,
+            showPhase: ui.housePhaseFilter === 'all'
           }));
         }
         groupEl.appendChild(ul);
@@ -880,7 +918,7 @@
         ui.houseCheckedOpen = !ui.houseCheckedOpen;
         renderHouseChecklist(building);
       },
-      { showZoneBadge: true, showCategoryBadge }
+      { showBuilding: false, showDepartment: true, showZone: true, showPhase: false }
     );
   }
 
@@ -925,31 +963,36 @@
     main.className = 'check-main';
     main.addEventListener('click', () => toggleItemChecked(item.id));
 
-    const pills = [];
-    if (options && options.showBuildingBadge && options.buildingName) {
-      pills.push(`<span class="meta-pill">${escapeHtml(options.buildingName)}</span>`);
+    const subParts = [];
+    if (options && options.showBuilding && options.buildingName) {
+      subParts.push(escapeHtml(options.buildingName));
     }
-    if (options && options.showZoneBadge && item.zone) {
-      pills.push(`<span class="meta-pill">${escapeHtml(item.zone)}</span>`);
+    if (options && options.showDepartment) {
+      const dept = getDepartmentMeta(getItemDepartmentId(item));
+      subParts.push(escapeHtml(dept.label));
     }
-    if (options && options.showCategoryBadge) {
-      const cat = item.category || 'other';
-      pills.push(`<span class="meta-pill cat-${cat}">${escapeHtml(getCategoryLabel(cat))}</span>`);
+    if (options && options.showZone && item.zone && item.zone !== 'Allmänt') {
+      subParts.push(escapeHtml(item.zone));
     }
-    pills.push(`<span class="meta-pill phase-${item.phase}">${escapeHtml(getPhaseShortLabel(item.phase))}</span>`);
+    if (options && options.showPhase) {
+      subParts.push(`<span style="white-space:nowrap;">${escapeHtml(getPhaseShortLabel(item.phase))}</span>`);
+    }
     if (item.optional) {
-      pills.push('<span class="meta-pill is-optional">Valfri</span>');
+      subParts.push('<span class="check-sub-opt">Valfri</span>');
     }
     if (st.na) {
-      pills.push('<span class="meta-pill is-na-badge">Ej aktuellt denna gång</span>');
+      subParts.push('<span class="check-sub-na">Ej aktuellt</span>');
     }
+
+    const showNaBtn = !st.checked;
+    const hasSubRow = subParts.length > 0 || showNaBtn;
 
     main.innerHTML = `
       <div class="check-text">${escapeHtml(item.text)}</div>
-      <div class="check-meta-row">${pills.join('')}</div>
+      ${hasSubRow ? `<div class="check-sub-row"><span class="check-sub-text">${subParts.join(' · ')}</span></div>` : ''}
     `;
 
-    if (!st.checked) {
+    if (showNaBtn) {
       const naBtn = document.createElement('button');
       naBtn.type = 'button';
       naBtn.className = `na-toggle-btn${st.na ? ' is-active' : ''}`;
@@ -959,7 +1002,7 @@
         e.stopPropagation();
         toggleItemNa(item.id);
       });
-      main.querySelector('.check-meta-row').appendChild(naBtn);
+      main.querySelector('.check-sub-row').appendChild(naBtn);
     }
 
     li.appendChild(checkBtn);
@@ -998,8 +1041,6 @@
       }
     }
 
-    const showCategoryBadge = ui.categoryFilter === 'all';
-
     if (entries.length === 0) {
       const filterDesc = [
         ui.categoryFilter === 'all' ? '' : getCategoryLabel(ui.categoryFilter),
@@ -1017,6 +1058,40 @@
           <p>Det finns inga återstående ${ui.showOptionalInRemaining ? '' : 'obligatoriska '}punkter kvar för ${escapeHtml(filterDesc)}.</p>
         </div>
       `;
+    } else if (ui.remainingGroupBy === 'department') {
+      // Standardvy: uppdelat efter avdelningar/kategorier (samma känsla som Matlistan)
+      const deptOrder = getDepartments().map((d) => d.id);
+      const deptMap = new Map();
+      for (const entry of entries) {
+        const dId = getItemDepartmentId(entry.item);
+        if (!deptMap.has(dId)) {
+          deptMap.set(dId, []);
+          if (!deptOrder.includes(dId)) deptOrder.push(dId);
+        }
+        deptMap.get(dId).push(entry);
+      }
+
+      for (const dId of deptOrder) {
+        const dEntries = deptMap.get(dId);
+        if (!dEntries || dEntries.length === 0) continue;
+
+        const dept = getDepartmentMeta(dId);
+        const groupEl = createDepartmentSectionCard(dept, `${dEntries.length} kvar`);
+
+        const ul = document.createElement('ul');
+        ul.className = 'checklist-items';
+        for (const { building, item } of dEntries) {
+          ul.appendChild(buildChecklistRow(item, {
+            showBuilding: true,
+            buildingName: building.name,
+            showDepartment: false,
+            showZone: true,
+            showPhase: ui.phaseFilter === 'all'
+          }));
+        }
+        groupEl.appendChild(ul);
+        container.appendChild(groupEl);
+      }
     } else if (ui.remainingGroupBy === 'building') {
       for (const building of CONFIG.buildings) {
         const bEntries = entries.filter((e) => e.building.id === building.id);
@@ -1031,9 +1106,9 @@
         header.innerHTML = `
           <h3 class="checklist-group-title">
             <span class="status-dot ${stats.status}" aria-hidden="true"></span>
-            <span>${escapeHtml(building.name)}</span>
+            <span class="checklist-group-title-text">${escapeHtml(building.name)}</span>
           </h3>
-          <button type="button" class="btn btn-sm btn-secondary" style="min-height:30px;padding:0 10px;font-size:0.76rem;">
+          <button type="button" class="btn btn-sm btn-secondary" style="min-height:30px;padding:0 10px;font-size:0.76rem;flex-shrink:0;">
             Öppna hus (${bEntries.length})
           </button>
         `;
@@ -1044,9 +1119,10 @@
         ul.className = 'checklist-items';
         for (const { item } of bEntries) {
           ul.appendChild(buildChecklistRow(item, {
-            showZoneBadge: true,
-            showBuildingBadge: false,
-            showCategoryBadge
+            showBuilding: false,
+            showDepartment: true,
+            showZone: true,
+            showPhase: ui.phaseFilter === 'all'
           }));
         }
         groupEl.appendChild(ul);
@@ -1062,7 +1138,9 @@
         groupEl.className = 'checklist-group';
         groupEl.innerHTML = `
           <div class="checklist-group-header">
-            <h3 class="checklist-group-title">${escapeHtml(getPhaseLabel(pId))}</h3>
+            <h3 class="checklist-group-title">
+              <span class="checklist-group-title-text">${escapeHtml(getPhaseLabel(pId))}</span>
+            </h3>
             <span class="checklist-group-meta">${pEntries.length} kvar</span>
           </div>
         `;
@@ -1071,10 +1149,11 @@
         ul.className = 'checklist-items';
         for (const { building, item } of pEntries) {
           ul.appendChild(buildChecklistRow(item, {
-            showBuildingBadge: true,
+            showBuilding: true,
             buildingName: building.name,
-            showZoneBadge: true,
-            showCategoryBadge
+            showDepartment: true,
+            showZone: true,
+            showPhase: false
           }));
         }
         groupEl.appendChild(ul);
@@ -1091,7 +1170,7 @@
         ui.remainingCheckedOpen = !ui.remainingCheckedOpen;
         renderRemainingView();
       },
-      { showBuildingBadge: true, showZoneBadge: true, showCategoryBadge }
+      { showBuilding: true, showDepartment: true, showZone: false, showPhase: false }
     );
   }
 

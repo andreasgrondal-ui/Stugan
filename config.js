@@ -1,15 +1,16 @@
 /**
- * STUGAN – Konfiguration för tomtkarta, byggnader, standardchecklistor, lager och To-Do.
+ * STUGAN – Konfiguration för tomtkarta, byggnader, avdelningar, standardchecklistor, lager och To-Do.
  *
  * Varje checklistepunkt har:
  *   - phase: 'runda1' | 'runda2'
  *   - category: 'water' (Vattenhantering) | 'other' (Annan hantering)
+ *   - department: 'vatten' | 'toalett' | 'sopor' | 'skadedjur' | 'el_las'
  *   - zone: rum eller plats
  *   - optional: true/false (valfria punkter hindrar inte ett hus från att bli grönt)
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '3.1',
+  appVersion: '3.2',
 
   // Tomtkartans bildfiler (balanserat beskurna 780 x 800 med plats för statusrad längst ner)
   map: {
@@ -20,11 +21,67 @@ window.STUGA_CONFIG = {
     viewBoxHeight: 800
   },
 
-  // Kategorier (görs vid olika tidpunkter)
+  // Snabbfilter överst (görs ofta vid olika tidpunkter)
   categories: [
     { id: 'all', label: 'Alla' },
     { id: 'water', label: 'Vatten' },
     { id: 'other', label: 'Övrigt' }
+  ],
+
+  // Avdelningar / kategorier för listuppdelning (samma tydliga struktur som i Matlistan)
+  departments: [
+    {
+      id: 'vatten',
+      label: 'Vatten & avlopp',
+      category: 'water',
+      iconSvg:
+        '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>' +
+        '</svg>'
+    },
+    {
+      id: 'toalett',
+      label: 'Toalett & Separett',
+      category: 'other',
+      iconSvg:
+        '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M12 3l1.7 4L18 8.7l-4.3 1.7L12 14.5l-1.7-4.1L6 8.7 10.3 7 12 3z"/>' +
+          '<path d="M18.5 14.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9z"/>' +
+        '</svg>'
+    },
+    {
+      id: 'sopor',
+      label: 'Sophantering & kök',
+      category: 'other',
+      iconSvg:
+        '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<polyline points="3 6 5 6 21 6"/>' +
+          '<path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>' +
+          '<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>' +
+          '<line x1="10" y1="11" x2="10" y2="17"/>' +
+          '<line x1="14" y1="11" x2="14" y2="17"/>' +
+        '</svg>'
+    },
+    {
+      id: 'skadedjur',
+      label: 'Skadedjursbekämpning',
+      category: 'other',
+      iconSvg:
+        '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' +
+          '<path d="M9 12l2 2 4-4"/>' +
+        '</svg>'
+    },
+    {
+      id: 'el_las',
+      label: 'El, värme & låsning',
+      category: 'other',
+      iconSvg:
+        '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<rect x="5" y="11" width="14" height="10" rx="2"/>' +
+          '<path d="M8 11V7a4 4 0 0 1 8 0v4"/>' +
+        '</svg>'
+    }
   ],
 
   // Faser för stugavstängningen
@@ -59,11 +116,12 @@ window.STUGA_CONFIG = {
       floorplanImage: '',
       floorplanNote: 'Planlösning för Storstugan (kök, toalett & pumphus med egen ingång bakom) kan läggas in via floorplanImage i config.js.',
       checklist: [
-        // --- VATTENHANTERING: Runda 1 ---
+        // --- VATTEN & AVLOPP ---
         {
           id: 'st-r1-0',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Under huset (till höger)',
           text: 'Först: Stäng ballofixkranen för vattnet ned till bastustugan (sitter till höger under Storstugan – bryter även matningen vidare till Joakims stuga)',
           optional: false
@@ -72,6 +130,7 @@ window.STUGA_CONFIG = {
           id: 'st-r1-1',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Pumphuset',
           text: 'Bryt strömmen / stäng av vattenpumpen i pumphuset (egen ingång bakom Storstugan)',
           optional: false
@@ -80,6 +139,7 @@ window.STUGA_CONFIG = {
           id: 'st-r1-2',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Pumphuset (lägsta punkt)',
           text: 'Töm hydroforen och öppna kallvattentömningen under hydroforen i pumphuset',
           optional: false
@@ -88,6 +148,7 @@ window.STUGA_CONFIG = {
           id: 'st-r1-5',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Pumphuset (lägsta punkt)',
           text: 'Slå av strömmen och töm varmvattenberedaren via tömningskranen på sidan av beredaren i pumphuset (försörjer Storstugan & Andreas hus)',
           optional: false
@@ -96,6 +157,7 @@ window.STUGA_CONFIG = {
           id: 'st-r1-10',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Borrhålet (utomhus)',
           text: 'Töm ned vattnet i borrhålet (utomhus bakom pumphuset)',
           optional: false
@@ -104,6 +166,7 @@ window.STUGA_CONFIG = {
           id: 'st-r1-4',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Kök',
           text: 'Öppna kökskranen (varmt & kallt) för att släppa ut tryck och tömma ledningarna',
           optional: false
@@ -112,6 +175,7 @@ window.STUGA_CONFIG = {
           id: 'st-r1-7',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Toalett',
           text: 'Öppna handfatskranen (varmt & kallt) så rören dräneras',
           optional: false
@@ -120,15 +184,16 @@ window.STUGA_CONFIG = {
           id: 'st-r1-9',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Under huset (sist vid tömning)',
           text: 'Sist vid tömning: Öppna ballofixkranen mellan Storstugan och Bastustugan (sitter till höger under Storstugan)',
           optional: false
         },
-        // --- VATTENHANTERING: Runda 2 ---
         {
           id: 'st-r2-1',
           phase: 'runda2',
           category: 'water',
+          department: 'vatten',
           zone: 'Toalett',
           text: 'Häll spolarvätska i handfatets vattenlås samt en skvätt i Separettens urinavlopp',
           optional: false
@@ -137,6 +202,7 @@ window.STUGA_CONFIG = {
           id: 'st-r2-2',
           phase: 'runda2',
           category: 'water',
+          department: 'vatten',
           zone: 'Kök',
           text: 'Häll spolarvätska i kökets diskho / vattenlås',
           optional: false
@@ -145,59 +211,77 @@ window.STUGA_CONFIG = {
           id: 'st-r2-3',
           phase: 'runda2',
           category: 'water',
+          department: 'vatten',
           zone: 'Pumphuset',
           text: 'Slutkontroll i pumphuset (hydrofor & varmvattenberedare avtappade, rätt ventilläge), kolla borrhålet bakom pumphuset och stäng pumphusdörren',
           optional: false
         },
-        // --- ANNAN HANTERING: Runda 1 & 2 ---
-        {
-          id: 'st-r1-3',
-          phase: 'runda1',
-          category: 'other',
-          zone: 'Kök',
-          text: 'Töm kyl, frys och skafferi – torka ur och lämna kyl-/frysdörrar på glänt',
-          optional: false
-        },
+        // --- TOALETT & SEPARETT ---
         {
           id: 'st-r1-6',
           phase: 'runda1',
           category: 'other',
+          department: 'toalett',
           zone: 'Toalett',
           text: 'Töm latrinbehållaren i Husqvarna Separetten, rengör och spola igenom urinskålen',
+          optional: false
+        },
+        // --- SOPHANTERING & KÖK ---
+        {
+          id: 'st-r1-3',
+          phase: 'runda1',
+          category: 'other',
+          department: 'sopor',
+          zone: 'Kök',
+          text: 'Töm kyl, frys och skafferi – torka ur och lämna kyl-/frysdörrar på glänt',
           optional: false
         },
         {
           id: 'st-r1-8',
           phase: 'runda1',
           category: 'other',
-          zone: 'Allmänt',
-          text: 'Töm sopor, kompost och dra ur kontakter till kaffebryggare / småelektronik',
+          department: 'sopor',
+          zone: 'Kök & allmänt',
+          text: 'Töm sopor och kompost och ta med hem',
           optional: false
         },
+        // --- SKADEDJURSBEKÄMPNING ---
+        {
+          id: 'st-r2-6',
+          phase: 'runda2',
+          category: 'other',
+          department: 'skadedjur',
+          zone: 'Kök & skafferi',
+          text: 'Lägg ut råttbekämpning / fällor i kök, skafferi och vid rörgenomföringar',
+          optional: false
+        },
+        {
+          id: 'st-opt-2',
+          phase: 'runda2',
+          category: 'other',
+          department: 'skadedjur',
+          zone: 'Under huset',
+          text: 'Inspektera krypgrund, rörisolering och stäng grundluckor / musgaller',
+          optional: true
+        },
+        // --- EL, VÄRME & LÅSNING ---
         {
           id: 'st-r2-4',
           phase: 'runda2',
           category: 'other',
+          department: 'el_las',
           zone: 'Allmänt',
-          text: 'Ställ element, fläkt och elcentral i vinterläge (avstängt eller underhållsvärme)',
+          text: 'Dra ur kaffebryggare / småelektronik och ställ element, fläkt och elcentral i vinterläge',
           optional: false
         },
         {
           id: 'st-r2-5',
           phase: 'runda2',
           category: 'other',
+          department: 'el_las',
           zone: 'Allmänt',
           text: 'Stäng spjäll, regla alla fönster och lås ytterdörrar',
           optional: false
-        },
-        // Valfria / Under huset
-        {
-          id: 'st-opt-2',
-          phase: 'runda2',
-          category: 'other',
-          zone: 'Under huset',
-          text: 'Inspektera krypgrund, rörisolering och stäng grundluckor / musgaller',
-          optional: true
         }
       ]
     },
@@ -212,11 +296,12 @@ window.STUGA_CONFIG = {
       floorplanImage: '',
       floorplanNote: 'Planlösning för Bastuhuset (bastu, duschdel, kök & utedusch) kan läggas in via floorplanImage i config.js.',
       checklist: [
-        // --- VATTENHANTERING: Runda 1 ---
+        // --- VATTEN & AVLOPP ---
         {
           id: 'ba-r1-0',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Förutsättning',
           text: 'Först: Kontrollera att vattnet till bastustugan är avstängt (ballofixkranen till höger under Storstugan – krävs innan tömning av Bastu och Joakims stuga)',
           optional: false
@@ -225,6 +310,7 @@ window.STUGA_CONFIG = {
           id: 'ba-r1-1',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Utedusch',
           text: 'Stäng av vattnet till uteduschen, skruva loss duschslang och munstycke samt öppna blandaren',
           optional: false
@@ -233,6 +319,7 @@ window.STUGA_CONFIG = {
           id: 'ba-r1-2',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Duschdel',
           text: 'Öppna dusch- och handfatskran (varmt & kallt) och lägg ner duschslangen för dränering',
           optional: false
@@ -241,6 +328,7 @@ window.STUGA_CONFIG = {
           id: 'ba-r1-3',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Duschdel',
           text: 'Töm varmvattenberedaren i duschdelen',
           optional: false
@@ -249,6 +337,7 @@ window.STUGA_CONFIG = {
           id: 'ba-r1-4',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Bastu',
           text: 'Öppna kallvattenkranen i bastun så röret rinner ur',
           optional: false
@@ -257,6 +346,7 @@ window.STUGA_CONFIG = {
           id: 'ba-r1-5',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Kök',
           text: 'Öppna kökskranen (varmt & kallt) så ledningarna rinner ur',
           optional: false
@@ -265,15 +355,16 @@ window.STUGA_CONFIG = {
           id: 'ba-opt-1',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Under huset (lägsta punkt)',
           text: 'Öppna lägsta punkten under bastun för tömning av kall- och varmvatten',
           optional: false
         },
-        // --- VATTENHANTERING: Runda 2 ---
         {
           id: 'ba-r2-1',
           phase: 'runda2',
           category: 'water',
+          department: 'vatten',
           zone: 'Bastu',
           text: 'Häll spolarvätska i bastuns avlopp och kontrollera att kallvattenkranen står öppen',
           optional: false
@@ -282,6 +373,7 @@ window.STUGA_CONFIG = {
           id: 'ba-r2-2',
           phase: 'runda2',
           category: 'water',
+          department: 'vatten',
           zone: 'Duschdel',
           text: 'Häll spolarvätska i duschdelens golvbrunn, handfatets vattenlås samt en skvätt i Separettens urinavlopp',
           optional: false
@@ -290,6 +382,7 @@ window.STUGA_CONFIG = {
           id: 'ba-r2-3',
           phase: 'runda2',
           category: 'water',
+          department: 'vatten',
           zone: 'Kök',
           text: 'Häll spolarvätska i kökets avlopp / vattenlås',
           optional: false
@@ -298,23 +391,27 @@ window.STUGA_CONFIG = {
           id: 'ba-r2-4',
           phase: 'runda2',
           category: 'water',
+          department: 'vatten',
           zone: 'Utedusch',
           text: 'Slutkontroll utedusch: blandare öppen/dränerad och lösa delar inplockade',
           optional: false
         },
-        // --- ANNAN HANTERING: Runda 1 & 2 ---
+        // --- TOALETT & SEPARETT ---
         {
           id: 'ba-r1-6',
           phase: 'runda1',
           category: 'other',
+          department: 'toalett',
           zone: 'Duschdel',
           text: 'Töm latrinbehållaren i Husqvarna Separetten (bredvid varmvattenberedaren), rengör och spola igenom urinskålen',
           optional: false
         },
+        // --- SOPHANTERING & KÖK ---
         {
           id: 'ba-r1-7',
           phase: 'runda1',
           category: 'other',
+          department: 'sopor',
           zone: 'Bastu',
           text: 'Töm hinkar / vattentunnor och töm asklådan i bastuaggregatet',
           optional: false
@@ -323,26 +420,39 @@ window.STUGA_CONFIG = {
           id: 'ba-r1-8',
           phase: 'runda1',
           category: 'other',
+          department: 'sopor',
           zone: 'Kök',
-          text: 'Töm skåp och kyl i bastuhusets kök (lämna kyl på glänt)',
+          text: 'Töm sopor, skåp och kyl i bastuhusets kök (lämna kyl på glänt)',
           optional: false
         },
+        // --- SKADEDJURSBEKÄMPNING ---
         {
-          id: 'ba-r2-5',
+          id: 'ba-r2-6',
           phase: 'runda2',
           category: 'other',
-          zone: 'Allmänt',
-          text: 'Slå av el/värme och fläkt, kontrollera ventiler, stäng fönster och lås bastuhuset',
+          department: 'skadedjur',
+          zone: 'Kök & duschdel',
+          text: 'Lägg ut råttbekämpning och kontrollera musgaller i bastuhuset',
           optional: false
         },
-        // Valfria / Under huset
         {
           id: 'ba-opt-2',
           phase: 'runda2',
           category: 'other',
+          department: 'skadedjur',
           zone: 'Under huset',
           text: 'Kontrollera krypgrund, vattenrör och stäng lucka under bastuhuset',
           optional: true
+        },
+        // --- EL, VÄRME & LÅSNING ---
+        {
+          id: 'ba-r2-5',
+          phase: 'runda2',
+          category: 'other',
+          department: 'el_las',
+          zone: 'Allmänt',
+          text: 'Slå av el/värme och fläkt, kontrollera ventiler, stäng fönster och lås bastuhuset',
+          optional: false
         }
       ]
     },
@@ -357,11 +467,12 @@ window.STUGA_CONFIG = {
       floorplanImage: '',
       floorplanNote: 'Planlösning för Andreas stuga (med toalett) kan läggas in via floorplanImage i config.js.',
       checklist: [
-        // --- VATTENHANTERING ---
+        // --- VATTEN & AVLOPP ---
         {
           id: 'an-r1-2',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Toalett',
           text: 'Öppna handfatskranen (varmt & kallt) så ledningarna rinner ur',
           optional: false
@@ -370,6 +481,7 @@ window.STUGA_CONFIG = {
           id: 'an-opt-1',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Under huset (lägsta punkt)',
           text: 'Öppna lägsta punkten under Andreas hus för tömning av kall- och varmvatten',
           optional: false
@@ -378,43 +490,59 @@ window.STUGA_CONFIG = {
           id: 'an-r2-1',
           phase: 'runda2',
           category: 'water',
+          department: 'vatten',
           zone: 'Toalett',
           text: 'Häll spolarvätska i handfatets vattenlås samt en skvätt i Separettens urinavlopp',
           optional: false
         },
-        // --- ANNAN HANTERING ---
+        // --- TOALETT & SEPARETT ---
         {
           id: 'an-r1-1',
           phase: 'runda1',
           category: 'other',
+          department: 'toalett',
           zone: 'Toalett',
           text: 'Töm latrinbehållaren i Separetten, rengör och spola igenom urinskålen',
           optional: false
         },
+        // --- SOPHANTERING & KÖK ---
         {
           id: 'an-r1-3',
           phase: 'runda1',
           category: 'other',
+          department: 'sopor',
           zone: 'Allmänt',
-          text: 'Töm sopor, ta hem fuktkänsliga saker och dra ur kontakter',
+          text: 'Töm sopor och ta hem fuktkänsliga saker',
           optional: false
         },
+        // --- SKADEDJURSBEKÄMPNING ---
         {
-          id: 'an-r2-2',
+          id: 'an-r2-3',
           phase: 'runda2',
           category: 'other',
+          department: 'skadedjur',
           zone: 'Allmänt',
-          text: 'Ställ element, fläkt och el i vinterläge, stäng fönster och lås Andreas stuga',
+          text: 'Lägg ut råttbekämpning och kontrollera tätningar mot möss',
           optional: false
         },
-        // Valfria / Under huset
         {
           id: 'an-opt-2',
           phase: 'runda2',
           category: 'other',
+          department: 'skadedjur',
           zone: 'Under huset',
           text: 'Kontrollera krypgrund och rörgenomföringar under stugan',
           optional: true
+        },
+        // --- EL, VÄRME & LÅSNING ---
+        {
+          id: 'an-r2-2',
+          phase: 'runda2',
+          category: 'other',
+          department: 'el_las',
+          zone: 'Allmänt',
+          text: 'Dra ur kontakter, ställ element och fläkt i vinterläge, stäng fönster och lås Andreas stuga',
+          optional: false
         }
       ]
     },
@@ -429,19 +557,21 @@ window.STUGA_CONFIG = {
       floorplanImage: '',
       floorplanNote: 'Planlösning för Joakims stuga och utekök kan läggas in via floorplanImage i config.js.',
       checklist: [
-        // --- VATTENHANTERING ---
+        // --- VATTEN & AVLOPP ---
         {
           id: 'jo-r1-1',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Utekök',
-          text: 'Kontrollera att vattnet till bastuhuset är avstängt (vattnet hit går via bastuhuset) och koppla loss ev. slang',
+          text: 'Kontrollera att vattnet till bastustugan är avstängt (vattnet hit går via bastuhuset) och koppla loss ev. slang',
           optional: false
         },
         {
           id: 'jo-r1-2',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Utekök',
           text: 'Öppna kallvattenkranen i uteköket så röret töms helt',
           optional: false
@@ -450,6 +580,7 @@ window.STUGA_CONFIG = {
           id: 'jo-opt-1',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Under altanen (lägsta punkt)',
           text: 'Öppna lägsta punkten under altanen på Joakims hus för tömning av kallvatten',
           optional: false
@@ -458,35 +589,49 @@ window.STUGA_CONFIG = {
           id: 'jo-r2-1',
           phase: 'runda2',
           category: 'water',
+          department: 'vatten',
           zone: 'Utekök',
           text: 'Töm/frostsäkra ev. vattenlås eller avlopp vid uteköket och låt kranen stå öppen',
           optional: false
         },
-        // --- ANNAN HANTERING ---
+        // --- SOPHANTERING & KÖK ---
         {
           id: 'jo-r1-3',
           phase: 'runda1',
           category: 'other',
-          zone: 'Allmänt',
-          text: 'Plocka in lösa prylar från uteköket, töm skåp och dra ur elkontakter',
+          department: 'sopor',
+          zone: 'Utekök & allmänt',
+          text: 'Töm sopor, plocka in lösa prylar från uteköket och töm skåp',
           optional: false
         },
+        // --- SKADEDJURSBEKÄMPNING ---
         {
-          id: 'jo-r2-2',
+          id: 'jo-r2-3',
           phase: 'runda2',
           category: 'other',
+          department: 'skadedjur',
           zone: 'Allmänt',
-          text: 'Stäng av el/element, kontrollera fönster och lås Joakims stuga',
+          text: 'Lägg ut råttbekämpning och kontrollera att inget ätbart finns kvar',
           optional: false
         },
-        // Valfria / Under huset
         {
           id: 'jo-opt-2',
           phase: 'runda2',
           category: 'other',
+          department: 'skadedjur',
           zone: 'Under huset',
           text: 'Kolla grund/plintar och skydd runt rör under stugan',
           optional: true
+        },
+        // --- EL, VÄRME & LÅSNING ---
+        {
+          id: 'jo-r2-2',
+          phase: 'runda2',
+          category: 'other',
+          department: 'el_las',
+          zone: 'Allmänt',
+          text: 'Dra ur elkontakter, stäng av el/element, kontrollera fönster och lås Joakims stuga',
+          optional: false
         }
       ]
     },
@@ -501,11 +646,12 @@ window.STUGA_CONFIG = {
       floorplanImage: '',
       floorplanNote: 'Planlösning / hyllöversikt för Förrådet kan läggas in via floorplanImage i config.js.',
       checklist: [
-        // --- VATTENHANTERING ---
+        // --- VATTEN & AVLOPP ---
         {
           id: 'fo-r1-1',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Kallvattenkran',
           text: 'Kontrollera att vattnet från pumphuset är avstängt och koppla loss ev. trädgårdsslang',
           optional: false
@@ -514,6 +660,7 @@ window.STUGA_CONFIG = {
           id: 'fo-r1-2',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Kallvattenkran',
           text: 'Öppna kallvattenkranen i förrådet så ledningen rinner ur helt',
           optional: false
@@ -522,6 +669,7 @@ window.STUGA_CONFIG = {
           id: 'fo-opt-1',
           phase: 'runda1',
           category: 'water',
+          department: 'vatten',
           zone: 'Utsidan (lägsta punkt)',
           text: 'Öppna lägsta punkten på utsidan av förrådet (under kranen) för tömning av kallvatten',
           optional: false
@@ -530,23 +678,37 @@ window.STUGA_CONFIG = {
           id: 'fo-r2-1',
           phase: 'runda2',
           category: 'water',
+          department: 'vatten',
           zone: 'Kallvattenkran',
           text: 'Dubbelkolla att kallvattenkranen står öppen/dränerad och att inget droppar',
           optional: false
         },
-        // --- ANNAN HANTERING ---
+        // --- SOPHANTERING & KÖK ---
         {
           id: 'fo-r1-3',
           phase: 'runda1',
           category: 'other',
-          zone: 'Allmänt',
+          department: 'sopor',
+          zone: 'Förråd',
           text: 'Ställ in redskap och ta hand om frostkänslig färg, lim eller vätskor',
           optional: false
         },
+        // --- SKADEDJURSBEKÄMPNING ---
+        {
+          id: 'fo-r2-3',
+          phase: 'runda2',
+          category: 'other',
+          department: 'skadedjur',
+          zone: 'Förråd',
+          text: 'Lägg ut råttbekämpning i förrådet och se till att dörren sluter tätt',
+          optional: false
+        },
+        // --- EL, VÄRME & LÅSNING ---
         {
           id: 'fo-r2-2',
           phase: 'runda2',
           category: 'other',
+          department: 'el_las',
           zone: 'Allmänt',
           text: 'Koppla ur batteriladdare/el, släck belysning och lås förrådet',
           optional: false
