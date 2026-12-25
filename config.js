@@ -10,13 +10,13 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '3.13',
+  appVersion: '3.14',
 
   // Tomtkartans bildfiler (balanserat beskurna 780 x 800 med plats för statusrad längst ner)
   map: {
-    imageSrc: 'assets/tomtkarta-light.jpg?v=3.13',
-    imageSrcLight: 'assets/tomtkarta-light.jpg?v=3.13',
-    imageSrcDark: 'assets/tomtkarta-dark.jpg?v=3.13',
+    imageSrc: 'assets/tomtkarta-light.jpg?v=3.14',
+    imageSrcLight: 'assets/tomtkarta-light.jpg?v=3.14',
+    imageSrcDark: 'assets/tomtkarta-dark.jpg?v=3.14',
     viewBoxWidth: 780,
     viewBoxHeight: 800
   },
