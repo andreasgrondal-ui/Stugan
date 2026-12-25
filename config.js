@@ -9,7 +9,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '3.0',
+  appVersion: '3.1',
 
   // Tomtkartans bildfiler (balanserat beskurna 780 x 800 med plats för statusrad längst ner)
   map: {
@@ -64,8 +64,8 @@ window.STUGA_CONFIG = {
           id: 'st-r1-0',
           phase: 'runda1',
           category: 'water',
-          zone: 'Under huset (vänster mitt på)',
-          text: 'Först: Stäng kranen för vattnet till bastuhuset (sitter under Storstugan, till vänster mitt på – bryter även matningen vidare till Joakims stuga)',
+          zone: 'Under huset (till höger)',
+          text: 'Först: Stäng ballofixkranen för vattnet ned till bastustugan (sitter till höger under Storstugan – bryter även matningen vidare till Joakims stuga)',
           optional: false
         },
         {
@@ -121,7 +121,7 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           zone: 'Under huset (sist vid tömning)',
-          text: 'Sist vid tömning: Öppna kranen mellan Storstugan och Bastuhuset (sitter under Storstugan, till vänster mitt på)',
+          text: 'Sist vid tömning: Öppna ballofixkranen mellan Storstugan och Bastustugan (sitter till höger under Storstugan)',
           optional: false
         },
         // --- VATTENHANTERING: Runda 2 ---
@@ -218,7 +218,7 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'water',
           zone: 'Förutsättning',
-          text: 'Först: Kontrollera att vattnet till bastuhuset är avstängt (kranen under Storstugan, till vänster mitt på – krävs innan tömning av Bastu och Joakims stuga)',
+          text: 'Först: Kontrollera att vattnet till bastustugan är avstängt (ballofixkranen till höger under Storstugan – krävs innan tömning av Bastu och Joakims stuga)',
           optional: false
         },
         {
