@@ -10,13 +10,13 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '3.12',
+  appVersion: '3.13',
 
   // Tomtkartans bildfiler (balanserat beskurna 780 x 800 med plats för statusrad längst ner)
   map: {
-    imageSrc: 'assets/tomtkarta-light.jpg?v=2.2',
-    imageSrcLight: 'assets/tomtkarta-light.jpg?v=2.2',
-    imageSrcDark: 'assets/tomtkarta-dark.jpg?v=2.2',
+    imageSrc: 'assets/tomtkarta-light.jpg?v=3.13',
+    imageSrcLight: 'assets/tomtkarta-light.jpg?v=3.13',
+    imageSrcDark: 'assets/tomtkarta-dark.jpg?v=3.13',
     viewBoxWidth: 780,
     viewBoxHeight: 800
   },
@@ -690,13 +690,13 @@ window.STUGA_CONFIG = {
 
     {
       id: 'forrad',
-      name: 'Förråd',
-      shortName: 'Förråd',
-      subtitle: 'Förråd längst till höger (kallvattenkran)',
+      name: 'Uthus',
+      shortName: 'Uthus',
+      subtitle: 'Uthus längst till höger (kallvattenkran)',
       mapRect: { cx: 678, cy: 329, w: 66, h: 102, angle: 5 },
       labelOffset: { dx: 0, dy: 0 },
       floorplanImage: '',
-      floorplanNote: 'Planlösning / hyllöversikt för Förrådet kan läggas in via floorplanImage i config.js.',
+      floorplanNote: 'Planlösning / hyllöversikt för Uthuset kan läggas in via floorplanImage i config.js.',
       checklist: [
         // --- VATTEN & AVLOPP ---
         {
