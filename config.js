@@ -10,13 +10,13 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '3.15',
+  appVersion: '3.16',
 
   // Tomtkartans bildfiler (balanserat beskurna 780 x 800 med plats för statusrad längst ner)
   map: {
-    imageSrc: 'assets/tomtkarta-light.jpg?v=3.15',
-    imageSrcLight: 'assets/tomtkarta-light.jpg?v=3.15',
-    imageSrcDark: 'assets/tomtkarta-dark.jpg?v=3.15',
+    imageSrc: 'assets/tomtkarta-light.jpg?v=3.16',
+    imageSrcLight: 'assets/tomtkarta-light.jpg?v=3.16',
+    imageSrcDark: 'assets/tomtkarta-dark.jpg?v=3.16',
     viewBoxWidth: 780,
     viewBoxHeight: 800
   },
@@ -111,7 +111,7 @@ window.STUGA_CONFIG = {
       name: 'Storstugan',
       shortName: 'Storstugan',
       subtitle: 'Kök, toalett & pumphus (egen ingång bakom)',
-      mapRect: { cx: 410, cy: 493, w: 204, h: 126, angle: -5 },
+      mapRect: { cx: 374, cy: 496, w: 192, h: 126, angle: -5 },
       labelOffset: { dx: 0, dy: 0 },
       floorplanImage: '',
       floorplanNote: 'Planlösning för Storstugan (kök, toalett & pumphus med egen ingång bakom) kan läggas in via floorplanImage i config.js.',
@@ -307,7 +307,7 @@ window.STUGA_CONFIG = {
       name: 'Bastu',
       shortName: 'Bastu',
       subtitle: 'Bastu, duschdel, kök & utedusch',
-      mapRect: { cx: 190, cy: 285, w: 112, h: 114, angle: 5 },
+      mapRect: { cx: 172, cy: 287, w: 108, h: 116, angle: 5 },
       labelOffset: { dx: 0, dy: 0 },
       floorplanImage: '',
       floorplanNote: 'Planlösning för Bastuhuset (bastu, duschdel, kök & utedusch) kan läggas in via floorplanImage i config.js.',
@@ -498,7 +498,7 @@ window.STUGA_CONFIG = {
       name: 'Andreas stuga',
       shortName: 'Andreas',
       subtitle: 'Sovstuga & toalett (bakom Storstugan)',
-      mapRect: { cx: 560, cy: 617, w: 93, h: 97, angle: -5 },
+      mapRect: { cx: 511, cy: 618, w: 88, h: 96, angle: -5 },
       labelOffset: { dx: 0, dy: 0 },
       floorplanImage: '',
       floorplanNote: 'Planlösning för Andreas stuga (med toalett) kan läggas in via floorplanImage i config.js.',
@@ -591,7 +591,7 @@ window.STUGA_CONFIG = {
       name: 'Joakims stuga',
       shortName: 'Joakim',
       subtitle: 'Stuga längst fram & utekök (endast kallvatten)',
-      mapRect: { cx: 120, cy: 96, w: 68, h: 80, angle: 5 },
+      mapRect: { cx: 110, cy: 97, w: 62, h: 82, angle: 5 },
       labelOffset: { dx: 0, dy: 0 },
       floorplanImage: '',
       floorplanNote: 'Planlösning för Joakims stuga och utekök kan läggas in via floorplanImage i config.js.',
@@ -693,7 +693,7 @@ window.STUGA_CONFIG = {
       name: 'Uthus',
       shortName: 'Uthus',
       subtitle: 'Uthus längst till höger (kallvattenkran)',
-      mapRect: { cx: 678, cy: 329, w: 66, h: 102, angle: 5 },
+      mapRect: { cx: 618, cy: 332, w: 60, h: 100, angle: 5 },
       labelOffset: { dx: 0, dy: 0 },
       floorplanImage: '',
       floorplanNote: 'Planlösning / hyllöversikt för Uthuset kan läggas in via floorplanImage i config.js.',
