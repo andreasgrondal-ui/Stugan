@@ -9,7 +9,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '2.6',
+  appVersion: '2.7',
 
   // Tomtkartans bildfiler (balanserat beskurna 780 x 800 med plats för statusrad längst ner)
   map: {
@@ -108,7 +108,7 @@ window.STUGA_CONFIG = {
           id: 'st-r1-6',
           phase: 'runda1',
           zone: 'Toalett',
-          text: 'Stäng av vattnet till WC, spola tomt och töm spolcisternen helt',
+          text: 'Töm latrinbehållaren i Husqvarna Separetten, rengör och spola igenom urinskålen',
           optional: false
         },
         {
@@ -137,7 +137,7 @@ window.STUGA_CONFIG = {
           id: 'st-r2-1',
           phase: 'runda2',
           zone: 'Toalett',
-          text: 'Häll frostskyddsmedel (spolarvätska/glykol) i WC-skål och handfatets vattenlås',
+          text: 'Häll frostskyddsmedel (spolarvätska) i handfatets vattenlås samt en skvätt i Separettens urinavlopp och slå av fläkt/el vid behov',
           optional: false
         },
         {
@@ -219,6 +219,13 @@ window.STUGA_CONFIG = {
           optional: false
         },
         {
+          id: 'ba-r1-6',
+          phase: 'runda1',
+          zone: 'Duschdel',
+          text: 'Töm latrinbehållaren i Husqvarna Separetten (bredvid varmvattenberedaren), rengör och spola igenom urinskålen',
+          optional: false
+        },
+        {
           id: 'ba-r1-4',
           phase: 'runda1',
           zone: 'Bastu',
@@ -251,7 +258,7 @@ window.STUGA_CONFIG = {
           id: 'ba-r2-2',
           phase: 'runda2',
           zone: 'Duschdel',
-          text: 'Häll frostskyddsmedel i duschdelens avlopp (golvbrunn) och handfatets vattenlås',
+          text: 'Häll frostskyddsmedel (spolarvätska) i duschdelens golvbrunn, handfatets vattenlås samt en skvätt i Separettens urinavlopp',
           optional: false
         },
         {
@@ -301,7 +308,7 @@ window.STUGA_CONFIG = {
           id: 'an-r1-1',
           phase: 'runda1',
           zone: 'Toalett',
-          text: 'Stäng av vattnet till WC, spola ur och töm spolcisternen helt',
+          text: 'Töm latrinbehållaren i Separetten, rengör och spola igenom urinskålen',
           optional: false
         },
         {
@@ -330,7 +337,7 @@ window.STUGA_CONFIG = {
           id: 'an-r2-1',
           phase: 'runda2',
           zone: 'Toalett',
-          text: 'Häll frostskyddsmedel i WC-skål och handfatets vattenlås',
+          text: 'Häll frostskyddsmedel (spolarvätska) i handfatets vattenlås samt en skvätt i Separettens urinavlopp och slå av fläkt/el vid behov',
           optional: false
         },
         {
@@ -485,7 +492,7 @@ window.STUGA_CONFIG = {
       id: 'inv-seed-1',
       name: 'Spolarvätska',
       amount: '',
-      notes: 'Frostskydd för vattenlås & toaletter',
+      notes: 'Frostskydd för vattenlås & avlopp',
       tag: 'forrad',
       status: 'in_stock', // 'in_stock' | 'low' | 'out'
       updatedAt: 1735000001000
