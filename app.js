@@ -886,6 +886,63 @@
     targetEl.appendChild(section);
   }
 
+  function buildHandoffRow(item, isPromoted) {
+    if (!item || !item.handoff || !Array.isArray(item.handoff.targets)) return null;
+    const targets = item.handoff.targets
+      .map((id) => getBuildingById(id))
+      .filter(Boolean);
+    if (targets.length === 0) return null;
+
+    const targetInfos = targets.map((b) => {
+      const st = getBuildingStats(b, 'runda1', 'water');
+      return {
+        building: b,
+        remaining: st.requiredRemaining,
+        done: st.requiredTotal > 0 && st.requiredRemaining === 0
+      };
+    });
+
+    // Dölj automatiskt när alla målstugor redan är tömda
+    if (targetInfos.every((t) => t.done)) return null;
+
+    const li = document.createElement('li');
+    li.className = `flow-handoff-row${isPromoted ? ' is-promoted' : ''}`;
+
+    const labelText = isPromoted
+      ? (item.handoff.doneLabel || item.handoff.label || 'Nästa steg')
+      : (item.handoff.label || 'Gå sedan vidare till');
+
+    const iconSvg = isPromoted
+      ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
+      : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>';
+
+    const labelEl = document.createElement('div');
+    labelEl.className = 'flow-handoff-label';
+    labelEl.innerHTML = `${iconSvg}<span>${escapeHtml(labelText)}</span>`;
+    li.appendChild(labelEl);
+
+    const linksWrap = document.createElement('div');
+    linksWrap.className = 'flow-handoff-links';
+
+    for (const info of targetInfos) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `flow-jump-btn${info.done ? ' is-done' : ''}`;
+      if (info.done) {
+        btn.innerHTML = `<span>✓ ${escapeHtml(info.building.name)}</span><span class="flow-jump-meta">Klar</span>`;
+      } else {
+        btn.innerHTML = `<span>${escapeHtml(info.building.name)}</span><span class="flow-jump-meta">${info.remaining} kvar →</span>`;
+      }
+      btn.addEventListener('click', () => {
+        openHouseModal(info.building.id);
+      });
+      linksWrap.appendChild(btn);
+    }
+
+    li.appendChild(linksWrap);
+    return li;
+  }
+
   function renderHouseChecklist(building) {
     const container = document.getElementById('houseChecklistContainer');
     const checkedContainer = document.getElementById('houseCheckedContainer');
@@ -949,6 +1006,17 @@
 
         const ul = document.createElement('ul');
         ul.className = 'checklist-items';
+
+        // Om en avbockad punkt i samma avdelning har en nästa-steg-koppling (t.ex. ballofix → Bastu/Joakim),
+        // lyft fram snabbhoppen överst i avdelningen tills målstugorna är tömda
+        for (const entry of checkedEntries) {
+          const st = getItemState(entry.item.id);
+          if (st.checked && entry.item.handoff && getItemDepartmentId(entry.item) === dId) {
+            const promotedRow = buildHandoffRow(entry.item, true);
+            if (promotedRow) ul.appendChild(promotedRow);
+          }
+        }
+
         for (const item of deptItems) {
           ul.appendChild(buildChecklistRow(item, {
             showBuilding: false,
@@ -956,6 +1024,10 @@
             showZone: true,
             showPhase: ui.housePhaseFilter === 'all'
           }));
+          if (item.handoff) {
+            const handoffRow = buildHandoffRow(item, false);
+            if (handoffRow) ul.appendChild(handoffRow);
+          }
         }
         groupEl.appendChild(ul);
         container.appendChild(groupEl);

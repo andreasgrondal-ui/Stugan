@@ -1483,6 +1483,82 @@ html[data-theme="dark"] .dept-icon-badge.dept-el_las {
   font-weight: 600;
 }
 
+/* Nästa-steg-rad (t.ex. direkt efter ballofixkranen → hoppa till Bastu / Joakims stuga) */
+.flow-handoff-row {
+  list-style: none;
+  padding: 9px 14px 10px 56px;
+  background: var(--group-header-bg);
+  border-bottom: 1px solid var(--divider-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.flow-handoff-row.is-promoted {
+  padding-left: 14px;
+  background: var(--accent-soft);
+  border-bottom-color: var(--accent-border);
+}
+
+.flow-handoff-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.flow-handoff-row.is-promoted .flow-handoff-label {
+  color: var(--accent);
+}
+
+.flow-handoff-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.flow-jump-btn {
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.flow-jump-btn:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.flow-jump-btn.is-done {
+  background: var(--status-green-soft);
+  border-color: var(--status-green-border);
+  color: var(--status-green);
+}
+
+.flow-jump-meta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.flow-jump-btn.is-done .flow-jump-meta {
+  color: var(--status-green);
+}
+
 .check-meta-row {
   display: flex;
   align-items: center;
