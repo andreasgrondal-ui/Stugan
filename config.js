@@ -10,7 +10,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '3.11',
+  appVersion: '3.12',
 
   // Tomtkartans bildfiler (balanserat beskurna 780 x 800 med plats för statusrad längst ner)
   map: {
@@ -296,7 +296,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'el_las',
           zone: 'Allmänt',
-          text: 'Stäng spjäll, regla fönster och lås ytterdörrar',
+          text: 'Säkerställ att alla ventiler är öppna, regla fönster och lås ytterdörrar',
           optional: false
         }
       ]
@@ -487,7 +487,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'el_las',
           zone: 'Allmänt',
-          text: 'Kolla ventiler, stäng fönster och lås',
+          text: 'Säkerställ att alla ventiler är öppna, stäng fönster och lås',
           optional: false
         }
       ]
