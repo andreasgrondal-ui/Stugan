@@ -9,7 +9,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '2.4',
+  appVersion: '2.5',
 
   // Tomtkartans bildfiler (balanserat beskurna 780 x 800 med plats för statusrad längst ner)
   map: {
@@ -87,7 +87,7 @@ window.STUGA_CONFIG = {
           id: 'st-r1-10',
           phase: 'runda1',
           zone: 'Borrhålet (utomhus)',
-          text: 'Töm ned vattnet i själva borrhålet (sitter utomhus rakt bakom pumphuset)',
+          text: 'Töm ned vattnet i borrhålet (utomhus bakom pumphuset)',
           optional: false
         },
         {
@@ -151,7 +151,7 @@ window.STUGA_CONFIG = {
           id: 'st-r2-3',
           phase: 'runda2',
           zone: 'Pumphuset',
-          text: 'Slutkontroll i pumphuset (hydrofor & varmvattenberedare avtappade, rätt ventilläge), kolla borrhålet rakt bakom pumphuset och lås pumphusdörren',
+          text: 'Slutkontroll i pumphuset (hydrofor & varmvattenberedare avtappade, rätt ventilläge), kolla borrhålet bakom pumphuset och lås pumphusdörren',
           optional: false
         },
         {
