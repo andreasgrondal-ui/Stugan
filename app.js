@@ -61,7 +61,8 @@
     return {
       version: 2,
       shutdown: {
-        items: {} // itemId: { checked: bool, na: bool }
+        items: {},    // itemId: { checked: bool, na: bool }
+        handoffs: {}  // sourceItemId: true (när nästa-steg-raden bockats av)
       },
       calibrationViewBox: CURRENT_VIEWBOX_KEY,
       calibration: {}, // buildingId: { cx, cy, w, h, angle }
@@ -79,7 +80,8 @@
       return {
         version: 2,
         shutdown: {
-          items: (parsed.shutdown && parsed.shutdown.items) ? parsed.shutdown.items : {}
+          items: (parsed.shutdown && parsed.shutdown.items) ? parsed.shutdown.items : {},
+          handoffs: (parsed.shutdown && parsed.shutdown.handoffs) ? parsed.shutdown.handoffs : {}
         },
         calibrationViewBox: CURRENT_VIEWBOX_KEY,
         calibration: sameViewBox && parsed.calibration ? parsed.calibration : {},
@@ -180,7 +182,22 @@
     } else {
       state.shutdown.items[itemId] = clean;
     }
+    if (!clean.checked && state.shutdown.handoffs) {
+      delete state.shutdown.handoffs[itemId];
+    }
     saveState();
+  }
+
+  function isHandoffDone(itemId) {
+    return Boolean(state.shutdown.handoffs && state.shutdown.handoffs[itemId]);
+  }
+
+  function markHandoffDone(itemId, label) {
+    if (!state.shutdown.handoffs) state.shutdown.handoffs = {};
+    state.shutdown.handoffs[itemId] = true;
+    saveState();
+    renderAll();
+    if (label) showToast(`${label} markerad som klar`);
   }
 
   function toggleItemChecked(itemId) {
@@ -886,8 +903,10 @@
     targetEl.appendChild(section);
   }
 
-  function buildHandoffRow(item, isPromoted) {
+  function buildHandoffRow(item) {
     if (!item || !item.handoff || !Array.isArray(item.handoff.targets)) return null;
+    if (isHandoffDone(item.id)) return null;
+
     const targets = item.handoff.targets
       .map((id) => getBuildingById(id))
       .filter(Boolean);
@@ -906,20 +925,30 @@
     if (targetInfos.every((t) => t.done)) return null;
 
     const li = document.createElement('li');
-    li.className = `flow-handoff-row${isPromoted ? ' is-promoted' : ''}`;
+    li.className = 'flow-handoff-row is-promoted';
 
-    const labelText = isPromoted
-      ? (item.handoff.doneLabel || item.handoff.label || 'Nästa steg')
-      : (item.handoff.label || 'Gå sedan vidare till');
+    const targetNames = targetInfos.map((t) => t.building.name).join(' & ');
 
-    const iconSvg = isPromoted
-      ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
-      : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>';
+    const checkBtn = document.createElement('button');
+    checkBtn.type = 'button';
+    checkBtn.className = 'check-box-btn';
+    checkBtn.setAttribute('aria-pressed', 'false');
+    checkBtn.setAttribute('aria-label', `Markera klar: ${targetNames}`);
+    checkBtn.title = `Bocka av när du är klar med ${targetNames}`;
+    checkBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+    checkBtn.addEventListener('click', () => {
+      markHandoffDone(item.id, targetNames);
+    });
+    li.appendChild(checkBtn);
 
+    const content = document.createElement('div');
+    content.className = 'flow-handoff-content';
+
+    const labelText = item.handoff.doneLabel || 'Gå vidare till';
     const labelEl = document.createElement('div');
     labelEl.className = 'flow-handoff-label';
-    labelEl.innerHTML = `${iconSvg}<span>${escapeHtml(labelText)}</span>`;
-    li.appendChild(labelEl);
+    labelEl.textContent = labelText;
+    content.appendChild(labelEl);
 
     const linksWrap = document.createElement('div');
     linksWrap.className = 'flow-handoff-links';
@@ -939,7 +968,8 @@
       linksWrap.appendChild(btn);
     }
 
-    li.appendChild(linksWrap);
+    content.appendChild(linksWrap);
+    li.appendChild(content);
     return li;
   }
 
@@ -1007,13 +1037,13 @@
         const ul = document.createElement('ul');
         ul.className = 'checklist-items';
 
-        // Om en avbockad punkt i samma avdelning har en nästa-steg-koppling (t.ex. ballofix → Bastu/Joakim),
-        // lyft fram snabbhoppen överst i avdelningen tills målstugorna är tömda
+        // När en punkt med nästa-steg-koppling bockats av (t.ex. ballofixkranen) ersätts den på sin plats
+        // av en avbockningsbar rad för att gå vidare till Bastu och Joakims stuga
         for (const entry of checkedEntries) {
           const st = getItemState(entry.item.id);
           if (st.checked && entry.item.handoff && getItemDepartmentId(entry.item) === dId) {
-            const promotedRow = buildHandoffRow(entry.item, true);
-            if (promotedRow) ul.appendChild(promotedRow);
+            const handoffRow = buildHandoffRow(entry.item);
+            if (handoffRow) ul.appendChild(handoffRow);
           }
         }
 
@@ -1024,10 +1054,6 @@
             showZone: true,
             showPhase: ui.housePhaseFilter === 'all'
           }));
-          if (item.handoff) {
-            const handoffRow = buildHandoffRow(item, false);
-            if (handoffRow) ul.appendChild(handoffRow);
-          }
         }
         groupEl.appendChild(ul);
         container.appendChild(groupEl);
@@ -1737,6 +1763,7 @@
       if (b) {
         for (const item of b.checklist) {
           delete state.shutdown.items[item.id];
+          if (state.shutdown.handoffs) delete state.shutdown.handoffs[item.id];
         }
         saveState();
         closeModal('resetSeasonModal');
@@ -1748,6 +1775,7 @@
     }
 
     state.shutdown.items = {};
+    state.shutdown.handoffs = {};
     saveState();
     closeModal('resetSeasonModal');
     closeModal('settingsModal');
