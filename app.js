@@ -31,15 +31,19 @@
 
   const ui = {
     activeTab: 'shutdown',       // 'shutdown' | 'todo'
+    categoryFilter: 'all',       // 'all' | 'water' | 'other'
     phaseFilter: 'all',          // 'all' | 'runda1' | 'runda2'
     shutdownSubView: 'map',      // 'map' | 'remaining'
     remainingGroupBy: 'building',// 'building' | 'phase'
     showOptionalInRemaining: false,
+    remainingCheckedOpen: false,
     calibrationMode: false,
     calibrationBuildingId: CONFIG.buildings[0].id,
     openHouseId: null,
     houseInnerTab: 'checklist',  // 'checklist' | 'floorplan'
+    houseCategoryFilter: 'all',
     housePhaseFilter: 'all',
+    houseCheckedOpen: false,
     todoSubView: 'inventory',    // 'inventory' | 'tasks'
     invFilter: 'all',            // 'all' | 'buy' | 'in_stock'
     todoStatusFilter: 'open',    // 'open' | 'done' | 'all'
@@ -180,8 +184,8 @@
   function toggleItemChecked(itemId) {
     const current = getItemState(itemId);
     if (current.na) {
-      // Om punkten var markerad Ej aktuellt, bocka av den istället
-      setItemState(itemId, { checked: true, na: false });
+      // Om punkten var markerad Ej aktuellt, återställ den som aktiv punkt
+      setItemState(itemId, { checked: false, na: false });
     } else {
       setItemState(itemId, { checked: !current.checked, na: false });
     }
@@ -206,15 +210,27 @@
     return found ? found.shortLabel : phaseId;
   }
 
-  function getFilteredChecklist(building, phaseFilter) {
-    if (!phaseFilter || phaseFilter === 'all') {
-      return building.checklist;
-    }
-    return building.checklist.filter((item) => item.phase === phaseFilter);
+  function getCategoryLabel(catId) {
+    if (catId === 'water') return 'Vatten';
+    if (catId === 'other') return 'Övrigt';
+    return 'Alla';
   }
 
-  function getBuildingStats(building, phaseFilter) {
-    const items = getFilteredChecklist(building, phaseFilter);
+  function getFilteredChecklist(building, phaseFilter, categoryFilter) {
+    return building.checklist.filter((item) => {
+      if (phaseFilter && phaseFilter !== 'all' && item.phase !== phaseFilter) {
+        return false;
+      }
+      if (categoryFilter && categoryFilter !== 'all') {
+        const itemCat = item.category || 'other';
+        if (itemCat !== categoryFilter) return false;
+      }
+      return true;
+    });
+  }
+
+  function getBuildingStats(building, phaseFilter, categoryFilter) {
+    const items = getFilteredChecklist(building, phaseFilter, categoryFilter);
     let requiredTotal = 0;
     let requiredDone = 0;
     let optionalTotal = 0;
@@ -366,6 +382,13 @@
   }
 
   function renderShutdownControlsAndSummary() {
+    // Kategorifilter (Alla | Vatten | Övrigt)
+    document.querySelectorAll('#categoryFilterBar .seg-btn').forEach((btn) => {
+      const active = btn.dataset.category === ui.categoryFilter;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
     // Fasfilter
     document.querySelectorAll('#phaseFilterBar .seg-btn').forEach((btn) => {
       const active = btn.dataset.phase === ui.phaseFilter;
@@ -383,13 +406,13 @@
     document.getElementById('mapSubView').style.display = ui.shutdownSubView === 'map' ? 'flex' : 'none';
     document.getElementById('remainingSubView').style.display = ui.shutdownSubView === 'remaining' ? 'flex' : 'none';
 
-    // Total progress för aktivt fasfilter
+    // Total progress för aktivt kategori- & fasfilter
     let totalReq = 0;
     let totalDone = 0;
     let housesDone = 0;
 
     for (const b of CONFIG.buildings) {
-      const stats = getBuildingStats(b, ui.phaseFilter);
+      const stats = getBuildingStats(b, ui.phaseFilter, ui.categoryFilter);
       totalReq += stats.requiredTotal;
       totalDone += stats.requiredDone;
       if (stats.status === 'green') housesDone += 1;
@@ -428,7 +451,7 @@
 
     for (const building of CONFIG.buildings) {
       const rect = getBuildingRect(building);
-      const stats = getBuildingStats(building, ui.phaseFilter);
+      const stats = getBuildingStats(building, ui.phaseFilter, ui.categoryFilter);
       const isSelectedCal = ui.calibrationMode && ui.calibrationBuildingId === building.id;
 
       const g = createSvgEl('g', {
@@ -542,7 +565,7 @@
     grid.innerHTML = '';
 
     CONFIG.buildings.forEach((building, index) => {
-      const stats = getBuildingStats(building, ui.phaseFilter);
+      const stats = getBuildingStats(building, ui.phaseFilter, ui.categoryFilter);
       const card = document.createElement('button');
       card.type = 'button';
       card.className = `building-quick-card${index === 0 ? ' full-span' : ''}`;
@@ -661,7 +684,9 @@
   function openHouseModal(buildingId) {
     ui.openHouseId = buildingId;
     ui.houseInnerTab = 'checklist';
+    ui.houseCategoryFilter = ui.categoryFilter;
     ui.housePhaseFilter = ui.phaseFilter;
+    ui.houseCheckedOpen = false;
     renderHouseModal();
     openModal('houseModal');
   }
@@ -674,11 +699,13 @@
     document.getElementById('houseModalTitle').textContent = building.name;
     document.getElementById('houseModalSubtitle').textContent = building.subtitle;
 
-    const stats = getBuildingStats(building, ui.housePhaseFilter);
+    const stats = getBuildingStats(building, ui.housePhaseFilter, ui.houseCategoryFilter);
     const banner = document.getElementById('houseStatusBanner');
     banner.className = `status-banner ${stats.status}`;
-    const phaseNote = ui.housePhaseFilter === 'all' ? 'Alla faser' : getPhaseShortLabel(ui.housePhaseFilter);
-    document.getElementById('houseStatusText').textContent = `${stats.statusText} • ${phaseNote}`;
+    const filterParts = [];
+    if (ui.houseCategoryFilter !== 'all') filterParts.push(getCategoryLabel(ui.houseCategoryFilter));
+    filterParts.push(ui.housePhaseFilter === 'all' ? 'Alla faser' : getPhaseShortLabel(ui.housePhaseFilter));
+    document.getElementById('houseStatusText').textContent = `${stats.statusText} • ${filterParts.join(' · ')}`;
     document.getElementById('houseStatusCount').textContent = `${stats.requiredDone} / ${stats.requiredTotal} obl.`;
 
     // Inre flikar (Checklista / Planlösning)
@@ -689,6 +716,12 @@
     });
     document.getElementById('houseChecklistPanel').style.display = ui.houseInnerTab === 'checklist' ? 'flex' : 'none';
     document.getElementById('houseFloorplanPanel').style.display = ui.houseInnerTab === 'floorplan' ? 'block' : 'none';
+
+    // Kategorifilter inne i husmodalen
+    document.querySelectorAll('#houseCategoryFilterBar .seg-btn').forEach((btn) => {
+      const active = btn.dataset.houseCategory === ui.houseCategoryFilter;
+      btn.classList.toggle('is-active', active);
+    });
 
     // Fasfilter inne i husmodalen
     document.querySelectorAll('#housePhaseFilterBar .seg-btn').forEach((btn) => {
@@ -711,58 +744,144 @@
     }
   }
 
+  function renderCheckedSectionInto(targetEl, checkedEntries, isOpen, onToggleOpen, rowOpts) {
+    targetEl.innerHTML = '';
+    if (!checkedEntries || checkedEntries.length === 0) return;
+
+    const section = document.createElement('section');
+    section.className = 'checked-section';
+
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'checked-toggle-bar';
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    toggleBtn.innerHTML = `
+      <span class="checked-toggle-left">
+        <span>Avbockade aktiviteter</span>
+        <span class="checked-count-badge">${checkedEntries.length}</span>
+      </span>
+      <span class="checked-chevron" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </span>
+    `;
+    toggleBtn.addEventListener('click', onToggleOpen);
+    section.appendChild(toggleBtn);
+
+    if (isOpen) {
+      const body = document.createElement('div');
+      body.className = 'checked-body';
+      body.innerHTML = '<div class="checked-hint-bar">Tryck på en aktivitet för att återställa den</div>';
+      const ul = document.createElement('ul');
+      ul.className = 'checklist-items';
+      for (const entry of checkedEntries) {
+        ul.appendChild(buildChecklistRow(entry.item, {
+          showBuildingBadge: Boolean(rowOpts && rowOpts.showBuildingBadge),
+          buildingName: entry.buildingName || '',
+          showZoneBadge: Boolean(rowOpts && rowOpts.showZoneBadge),
+          showCategoryBadge: Boolean(rowOpts && rowOpts.showCategoryBadge)
+        }));
+      }
+      body.appendChild(ul);
+      section.appendChild(body);
+    }
+
+    targetEl.appendChild(section);
+  }
+
   function renderHouseChecklist(building) {
     const container = document.getElementById('houseChecklistContainer');
+    const checkedContainer = document.getElementById('houseCheckedContainer');
     container.innerHTML = '';
+    checkedContainer.innerHTML = '';
 
-    const items = getFilteredChecklist(building, ui.housePhaseFilter);
+    const items = getFilteredChecklist(building, ui.housePhaseFilter, ui.houseCategoryFilter);
     if (items.length === 0) {
       container.innerHTML = `
         <div class="empty-state">
-          <h3>Inga punkter i vald fas</h3>
-          <p>Byt fasfilter ovan för att se övriga punkter för ${escapeHtml(building.name)}.</p>
+          <h3>Inga punkter i valt filter</h3>
+          <p>Byt filter för kategori eller fas ovan för att se övriga punkter för ${escapeHtml(building.name)}.</p>
         </div>
       `;
       return;
     }
 
-    // Gruppera per zon (t.ex. Brunnshuset, Kök, Toalett, Utedusch, Under huset) i ursprunglig ordning
-    const zoneOrder = [];
-    const zoneMap = new Map();
+    // Separera aktiva (kvar) från avbockade / Ej aktuellt (som flyttar ner till egen lista)
+    const activeItems = [];
+    const checkedEntries = [];
     for (const item of items) {
-      const z = item.zone || 'Allmänt';
-      if (!zoneMap.has(z)) {
-        zoneOrder.push(z);
-        zoneMap.set(z, []);
+      const st = getItemState(item.id);
+      if (st.checked || st.na) {
+        checkedEntries.push({ item });
+      } else {
+        activeItems.push(item);
       }
-      zoneMap.get(z).push(item);
     }
 
-    for (const zone of zoneOrder) {
-      const zoneItems = zoneMap.get(zone);
-      const groupEl = document.createElement('section');
-      groupEl.className = 'checklist-group';
+    const showCategoryBadge = ui.houseCategoryFilter === 'all';
 
-      const doneInZone = zoneItems.filter((i) => {
-        const st = getItemState(i.id);
-        return st.checked || st.na;
-      }).length;
-
-      groupEl.innerHTML = `
-        <div class="checklist-group-header">
-          <h3 class="checklist-group-title">${escapeHtml(zone)}</h3>
-          <span class="checklist-group-meta">${doneInZone} / ${zoneItems.length}</span>
+    if (activeItems.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <span class="empty-state-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </span>
+          <h3>Allt klart i ${escapeHtml(building.name)}!</h3>
+          <p>Alla aktiviteter i valt filter är avbockade. Öppna listan nedan om du vill se eller återställa någon punkt.</p>
         </div>
       `;
-
-      const ul = document.createElement('ul');
-      ul.className = 'checklist-items';
-      for (const item of zoneItems) {
-        ul.appendChild(buildChecklistRow(item, { showBuildingBadge: false }));
+    } else {
+      // Gruppera återstående punkter per zon i ursprunglig ordning
+      const zoneOrder = [];
+      const zoneMap = new Map();
+      for (const item of activeItems) {
+        const z = item.zone || 'Allmänt';
+        if (!zoneMap.has(z)) {
+          zoneOrder.push(z);
+          zoneMap.set(z, []);
+        }
+        zoneMap.get(z).push(item);
       }
-      groupEl.appendChild(ul);
-      container.appendChild(groupEl);
+
+      for (const zone of zoneOrder) {
+        const zoneItems = zoneMap.get(zone);
+        const groupEl = document.createElement('section');
+        groupEl.className = 'checklist-group';
+
+        groupEl.innerHTML = `
+          <div class="checklist-group-header">
+            <h3 class="checklist-group-title">${escapeHtml(zone)}</h3>
+            <span class="checklist-group-meta">${zoneItems.length} kvar</span>
+          </div>
+        `;
+
+        const ul = document.createElement('ul');
+        ul.className = 'checklist-items';
+        for (const item of zoneItems) {
+          ul.appendChild(buildChecklistRow(item, {
+            showBuildingBadge: false,
+            showCategoryBadge
+          }));
+        }
+        groupEl.appendChild(ul);
+        container.appendChild(groupEl);
+      }
     }
+
+    // Ihopfällbar sektion längst ner för avbockade / Ej aktuellt (samma mönster som Matlistan)
+    renderCheckedSectionInto(
+      checkedContainer,
+      checkedEntries,
+      ui.houseCheckedOpen,
+      () => {
+        ui.houseCheckedOpen = !ui.houseCheckedOpen;
+        renderHouseChecklist(building);
+      },
+      { showZoneBadge: true, showCategoryBadge }
+    );
   }
 
   function renderHouseFloorplan(building) {
@@ -813,6 +932,10 @@
     if (options && options.showZoneBadge && item.zone) {
       pills.push(`<span class="meta-pill">${escapeHtml(item.zone)}</span>`);
     }
+    if (options && options.showCategoryBadge) {
+      const cat = item.category || 'other';
+      pills.push(`<span class="meta-pill cat-${cat}">${escapeHtml(getCategoryLabel(cat))}</span>`);
+    }
     pills.push(`<span class="meta-pill phase-${item.phase}">${escapeHtml(getPhaseShortLabel(item.phase))}</span>`);
     if (item.optional) {
       pills.push('<span class="meta-pill is-optional">Valfri</span>');
@@ -826,19 +949,21 @@
       <div class="check-meta-row">${pills.join('')}</div>
     `;
 
-    const naBtn = document.createElement('button');
-    naBtn.type = 'button';
-    naBtn.className = `na-toggle-btn${st.na ? ' is-active' : ''}`;
-    naBtn.textContent = st.na ? 'Aktivera' : 'Ej aktuellt';
-    naBtn.title = st.na ? 'Gör punkten aktiv igen' : 'Markera som ej aktuell denna gång';
-    naBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleItemNa(item.id);
-    });
+    if (!st.checked) {
+      const naBtn = document.createElement('button');
+      naBtn.type = 'button';
+      naBtn.className = `na-toggle-btn${st.na ? ' is-active' : ''}`;
+      naBtn.textContent = st.na ? 'Aktivera' : 'Ej aktuellt';
+      naBtn.title = st.na ? 'Gör punkten aktiv igen' : 'Markera som ej aktuell denna gång';
+      naBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleItemNa(item.id);
+      });
+      main.querySelector('.check-meta-row').appendChild(naBtn);
+    }
 
     li.appendChild(checkBtn);
     li.appendChild(main);
-    li.appendChild(naBtn);
     return li;
   }
 
@@ -854,20 +979,33 @@
     optBtn.setAttribute('aria-pressed', String(ui.showOptionalInRemaining));
 
     const container = document.getElementById('remainingListContainer');
+    const checkedContainer = document.getElementById('remainingCheckedContainer');
     container.innerHTML = '';
+    checkedContainer.innerHTML = '';
 
     const entries = [];
+    const checkedEntries = [];
     for (const building of CONFIG.buildings) {
-      const items = getFilteredChecklist(building, ui.phaseFilter);
+      const items = getFilteredChecklist(building, ui.phaseFilter, ui.categoryFilter);
       for (const item of items) {
         const st = getItemState(item.id);
-        if (st.checked || st.na) continue;
+        if (st.checked || st.na) {
+          checkedEntries.push({ building, buildingName: building.name, item });
+          continue;
+        }
         if (item.optional && !ui.showOptionalInRemaining) continue;
         entries.push({ building, item });
       }
     }
 
+    const showCategoryBadge = ui.categoryFilter === 'all';
+
     if (entries.length === 0) {
+      const filterDesc = [
+        ui.categoryFilter === 'all' ? '' : getCategoryLabel(ui.categoryFilter),
+        ui.phaseFilter === 'all' ? '' : getPhaseLabel(ui.phaseFilter)
+      ].filter(Boolean).join(' • ') || 'stugavstängningen';
+
       container.innerHTML = `
         <div class="empty-state">
           <span class="empty-state-icon" aria-hidden="true">
@@ -876,18 +1014,15 @@
             </svg>
           </span>
           <h3>Allt klart i vald vy!</h3>
-          <p>Det finns inga återstående ${ui.showOptionalInRemaining ? '' : 'obligatoriska '}punkter kvar för ${escapeHtml(ui.phaseFilter === 'all' ? 'stugavstängningen' : getPhaseLabel(ui.phaseFilter))}.</p>
+          <p>Det finns inga återstående ${ui.showOptionalInRemaining ? '' : 'obligatoriska '}punkter kvar för ${escapeHtml(filterDesc)}.</p>
         </div>
       `;
-      return;
-    }
-
-    if (ui.remainingGroupBy === 'building') {
+    } else if (ui.remainingGroupBy === 'building') {
       for (const building of CONFIG.buildings) {
         const bEntries = entries.filter((e) => e.building.id === building.id);
         if (bEntries.length === 0) continue;
 
-        const stats = getBuildingStats(building, ui.phaseFilter);
+        const stats = getBuildingStats(building, ui.phaseFilter, ui.categoryFilter);
         const groupEl = document.createElement('section');
         groupEl.className = 'checklist-group';
 
@@ -908,7 +1043,11 @@
         const ul = document.createElement('ul');
         ul.className = 'checklist-items';
         for (const { item } of bEntries) {
-          ul.appendChild(buildChecklistRow(item, { showZoneBadge: true, showBuildingBadge: false }));
+          ul.appendChild(buildChecklistRow(item, {
+            showZoneBadge: true,
+            showBuildingBadge: false,
+            showCategoryBadge
+          }));
         }
         groupEl.appendChild(ul);
         container.appendChild(groupEl);
@@ -934,13 +1073,26 @@
           ul.appendChild(buildChecklistRow(item, {
             showBuildingBadge: true,
             buildingName: building.name,
-            showZoneBadge: true
+            showZoneBadge: true,
+            showCategoryBadge
           }));
         }
         groupEl.appendChild(ul);
         container.appendChild(groupEl);
       }
     }
+
+    // Ihopfällbar sektion för avbockade aktiviteter i Kvar att göra-vyn
+    renderCheckedSectionInto(
+      checkedContainer,
+      checkedEntries,
+      ui.remainingCheckedOpen,
+      () => {
+        ui.remainingCheckedOpen = !ui.remainingCheckedOpen;
+        renderRemainingView();
+      },
+      { showBuildingBadge: true, showZoneBadge: true, showCategoryBadge }
+    );
   }
 
   // =========================================================================
@@ -1420,6 +1572,14 @@
       });
     });
 
+    // Kategorifilter (Alla | Vatten | Övrigt)
+    document.querySelectorAll('#categoryFilterBar .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.categoryFilter = btn.dataset.category;
+        renderAll();
+      });
+    });
+
     // Fasfilter (huvudvy)
     document.querySelectorAll('#phaseFilterBar .seg-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1535,10 +1695,17 @@
       showToast('Kartpositioner återställda till standard');
     });
 
-    // Husmodalens inre flikar & fasfilter
+    // Husmodalens inre flikar, kategori- & fasfilter
     document.querySelectorAll('#houseInnerTabBar .seg-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         ui.houseInnerTab = btn.dataset.houseTab;
+        renderHouseModal();
+      });
+    });
+
+    document.querySelectorAll('#houseCategoryFilterBar .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.houseCategoryFilter = btn.dataset.houseCategory;
         renderHouseModal();
       });
     });

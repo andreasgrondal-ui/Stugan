@@ -26,7 +26,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=2.2" />
+  <link rel="stylesheet" href="style.css?v=3.0" />
 </head>
 <body>
   <div class="app-shell">
@@ -77,16 +77,32 @@
          FLIK 1: STUGAVSTÄNGNING
          ================================================================ -->
     <main id="panelShutdown" class="tab-panel is-active" aria-label="Stugavstängning">
-      <!-- Fasfilter -->
-      <div class="segmented-control" role="tablist" aria-label="Filtrera på avstängningsfas" id="phaseFilterBar">
-        <button type="button" class="seg-btn is-active" data-phase="all" role="tab" aria-selected="true">
+      <!-- Kategorifilter: Alla | Vatten | Övrigt -->
+      <div class="segmented-control" role="tablist" aria-label="Filtrera på vattenhantering eller övrigt" id="categoryFilterBar">
+        <button type="button" class="seg-btn is-active" data-category="all" role="tab" aria-selected="true">
           Alla
         </button>
+        <button type="button" class="seg-btn" data-category="water" role="tab" aria-selected="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+          </svg>
+          <span>Vatten</span>
+        </button>
+        <button type="button" class="seg-btn" data-category="other" role="tab" aria-selected="false">
+          Övrigt
+        </button>
+      </div>
+
+      <!-- Fasfilter (kompakt) -->
+      <div class="segmented-control is-compact" role="tablist" aria-label="Filtrera på avstängningsfas" id="phaseFilterBar">
+        <button type="button" class="seg-btn is-active" data-phase="all" role="tab" aria-selected="true">
+          Alla faser
+        </button>
         <button type="button" class="seg-btn" data-phase="runda1" role="tab" aria-selected="false">
-          Runda 1:<br />Tömning
+          Runda 1: Tömning
         </button>
         <button type="button" class="seg-btn" data-phase="runda2" role="tab" aria-selected="false">
-          Runda 2:<br />Slutkontroll
+          Runda 2: Kontroll
         </button>
       </div>
 
@@ -223,6 +239,7 @@
         </div>
 
         <div id="remainingListContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
+        <div id="remainingCheckedContainer"></div>
       </section>
     </main>
 
@@ -406,12 +423,18 @@
 
         <!-- Checklista-innehåll -->
         <div id="houseChecklistPanel" style="display:flex;flex-direction:column;gap:10px;">
-          <div class="segmented-control" role="tablist" aria-label="Fasfilter i husvy" id="housePhaseFilterBar">
-            <button type="button" class="seg-btn is-active" data-house-phase="all">Alla</button>
+          <div class="segmented-control" role="tablist" aria-label="Kategorifilter i husvy" id="houseCategoryFilterBar">
+            <button type="button" class="seg-btn is-active" data-house-category="all">Alla</button>
+            <button type="button" class="seg-btn" data-house-category="water">Vatten</button>
+            <button type="button" class="seg-btn" data-house-category="other">Övrigt</button>
+          </div>
+          <div class="segmented-control is-compact" role="tablist" aria-label="Fasfilter i husvy" id="housePhaseFilterBar">
+            <button type="button" class="seg-btn is-active" data-house-phase="all">Alla faser</button>
             <button type="button" class="seg-btn" data-house-phase="runda1">Runda 1</button>
             <button type="button" class="seg-btn" data-house-phase="runda2">Runda 2</button>
           </div>
           <div id="houseChecklistContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <div id="houseCheckedContainer"></div>
           <div id="houseResetRow" style="display:flex;justify-content:flex-end;padding-top:4px;">
             <button type="button" id="resetHouseBtn" class="reset-inline-btn">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -614,7 +637,7 @@
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=2.7"></script>
-  <script src="app.js?v=2.2"></script>
+  <script src="config.js?v=3.0"></script>
+  <script src="app.js?v=3.0"></script>
 </body>
 </html>
