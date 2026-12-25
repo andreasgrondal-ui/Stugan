@@ -10,7 +10,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '3.2',
+  appVersion: '3.3',
 
   // Tomtkartans bildfiler (balanserat beskurna 780 x 800 med plats för statusrad längst ner)
   map: {

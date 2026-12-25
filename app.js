@@ -34,6 +34,7 @@
     categoryFilter: 'all',       // 'all' | 'water' | 'other'
     phaseFilter: 'all',          // 'all' | 'runda1' | 'runda2'
     shutdownSubView: 'map',      // 'map' | 'remaining'
+    filterDrawerOpen: false,
     remainingGroupBy: 'department', // 'department' | 'building' | 'phase'
     showOptionalInRemaining: false,
     remainingCheckedOpen: false,
@@ -43,6 +44,7 @@
     houseInnerTab: 'checklist',  // 'checklist' | 'floorplan'
     houseCategoryFilter: 'all',
     housePhaseFilter: 'all',
+    housePhaseDrawerOpen: false,
     houseCheckedOpen: false,
     todoSubView: 'inventory',    // 'inventory' | 'tasks'
     invFilter: 'all',            // 'all' | 'buy' | 'in_stock'
@@ -424,15 +426,15 @@
   }
 
   function renderShutdownControlsAndSummary() {
-    // Kategorifilter (Alla | Vatten | Övrigt)
-    document.querySelectorAll('#categoryFilterBar .seg-btn').forEach((btn) => {
+    // Snabbfilter (Alla | Vatten | Övrigt)
+    document.querySelectorAll('#categoryFilterBar .quick-pill').forEach((btn) => {
       const active = btn.dataset.category === ui.categoryFilter;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', String(active));
     });
 
-    // Fasfilter
-    document.querySelectorAll('#phaseFilterBar .seg-btn').forEach((btn) => {
+    // Fasfilter inne i filterpanelen
+    document.querySelectorAll('#phaseFilterBar .mini-chip').forEach((btn) => {
       const active = btn.dataset.phase === ui.phaseFilter;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', String(active));
@@ -445,8 +447,42 @@
       btn.setAttribute('aria-selected', String(active));
     });
 
-    document.getElementById('mapSubView').style.display = ui.shutdownSubView === 'map' ? 'flex' : 'none';
-    document.getElementById('remainingSubView').style.display = ui.shutdownSubView === 'remaining' ? 'flex' : 'none';
+    const isRemaining = ui.shutdownSubView === 'remaining';
+    document.getElementById('mapSubView').style.display = isRemaining ? 'none' : 'flex';
+    document.getElementById('remainingSubView').style.display = isRemaining ? 'flex' : 'none';
+
+    // Infällbar filterpanel (stängd som standard)
+    const drawer = document.getElementById('shutdownFilterDrawer');
+    if (drawer) {
+      drawer.style.display = ui.filterDrawerOpen ? 'flex' : 'none';
+    }
+    const groupRow = document.getElementById('remainingGroupRow');
+    if (groupRow) groupRow.style.display = isRemaining ? 'flex' : 'none';
+    const optRow = document.getElementById('remainingOptionalRow');
+    if (optRow) optRow.style.display = isRemaining ? 'flex' : 'none';
+
+    // Aktiv-indikator på Filter-knappen
+    const activeExtras = [];
+    if (ui.phaseFilter !== 'all') activeExtras.push(getPhaseShortLabel(ui.phaseFilter));
+    if (isRemaining && ui.remainingGroupBy !== 'department') {
+      activeExtras.push(ui.remainingGroupBy === 'building' ? 'Per hus' : 'Per fas');
+    }
+    if (isRemaining && ui.showOptionalInRemaining) activeExtras.push('Valfria');
+
+    const toggleBtn = document.getElementById('toggleFilterDrawerBtn');
+    const toggleLabel = document.getElementById('filterDrawerBtnLabel');
+    if (toggleBtn && toggleLabel) {
+      toggleBtn.classList.toggle('is-open', ui.filterDrawerOpen);
+      toggleBtn.classList.toggle('has-active', activeExtras.length > 0);
+      toggleBtn.setAttribute('aria-expanded', String(ui.filterDrawerOpen));
+      if (activeExtras.length === 1) {
+        toggleLabel.textContent = activeExtras[0];
+      } else if (activeExtras.length > 1) {
+        toggleLabel.textContent = `Filter (${activeExtras.length})`;
+      } else {
+        toggleLabel.textContent = 'Filter';
+      }
+    }
 
     // Total progress för aktivt kategori- & fasfilter
     let totalReq = 0;
@@ -728,6 +764,7 @@
     ui.houseInnerTab = 'checklist';
     ui.houseCategoryFilter = ui.categoryFilter;
     ui.housePhaseFilter = ui.phaseFilter;
+    ui.housePhaseDrawerOpen = false;
     ui.houseCheckedOpen = false;
     renderHouseModal();
     openModal('houseModal');
@@ -742,36 +779,52 @@
     document.getElementById('houseModalSubtitle').textContent = building.subtitle;
 
     const stats = getBuildingStats(building, ui.housePhaseFilter, ui.houseCategoryFilter);
-    const banner = document.getElementById('houseStatusBanner');
-    banner.className = `status-banner ${stats.status}`;
-    const filterParts = [];
-    if (ui.houseCategoryFilter !== 'all') filterParts.push(getCategoryLabel(ui.houseCategoryFilter));
-    filterParts.push(ui.housePhaseFilter === 'all' ? 'Alla faser' : getPhaseShortLabel(ui.housePhaseFilter));
-    document.getElementById('houseStatusText').textContent = `${stats.statusText} • ${filterParts.join(' · ')}`;
-    document.getElementById('houseStatusCount').textContent = `${stats.requiredDone} / ${stats.requiredTotal} obl.`;
+    const statusDot = document.getElementById('houseStatusDot');
+    if (statusDot) statusDot.className = `status-dot ${stats.status}`;
+    const countPill = document.getElementById('houseStatusCount');
+    if (countPill) {
+      countPill.textContent = `${stats.requiredDone}/${stats.requiredTotal}`;
+      countPill.className = `house-count-pill ${stats.status}`;
+    }
 
-    // Inre flikar (Checklista / Planlösning)
-    document.querySelectorAll('#houseInnerTabBar .seg-btn').forEach((btn) => {
-      const active = btn.dataset.houseTab === ui.houseInnerTab;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-selected', String(active));
-    });
-    document.getElementById('houseChecklistPanel').style.display = ui.houseInnerTab === 'checklist' ? 'flex' : 'none';
-    document.getElementById('houseFloorplanPanel').style.display = ui.houseInnerTab === 'floorplan' ? 'block' : 'none';
+    // Planlösning-knapp i modalens header
+    const isFloorplan = ui.houseInnerTab === 'floorplan';
+    const fpBtn = document.getElementById('toggleHouseFloorplanBtn');
+    if (fpBtn) {
+      fpBtn.textContent = isFloorplan ? 'Checklista' : 'Planlösning';
+      fpBtn.classList.toggle('is-active', isFloorplan);
+      fpBtn.setAttribute('aria-pressed', String(isFloorplan));
+    }
+    document.getElementById('houseChecklistPanel').style.display = isFloorplan ? 'none' : 'flex';
+    document.getElementById('houseFloorplanPanel').style.display = isFloorplan ? 'block' : 'none';
 
     // Kategorifilter inne i husmodalen
-    document.querySelectorAll('#houseCategoryFilterBar .seg-btn').forEach((btn) => {
+    document.querySelectorAll('#houseCategoryFilterBar .quick-pill').forEach((btn) => {
       const active = btn.dataset.houseCategory === ui.houseCategoryFilter;
       btn.classList.toggle('is-active', active);
     });
 
-    // Fasfilter inne i husmodalen
-    document.querySelectorAll('#housePhaseFilterBar .seg-btn').forEach((btn) => {
+    // Infällbart fasfilter inne i husmodalen
+    document.querySelectorAll('#housePhaseFilterBar .mini-chip').forEach((btn) => {
       const active = btn.dataset.housePhase === ui.housePhaseFilter;
       btn.classList.toggle('is-active', active);
     });
 
-    if (ui.houseInnerTab === 'checklist') {
+    const housePhaseDrawer = document.getElementById('housePhaseDrawer');
+    if (housePhaseDrawer) {
+      housePhaseDrawer.style.display = ui.housePhaseDrawerOpen ? 'flex' : 'none';
+    }
+    const housePhaseBtn = document.getElementById('toggleHousePhaseBtn');
+    const housePhaseLabel = document.getElementById('housePhaseBtnLabel');
+    if (housePhaseBtn && housePhaseLabel) {
+      const hasPhase = ui.housePhaseFilter !== 'all';
+      housePhaseBtn.classList.toggle('is-open', ui.housePhaseDrawerOpen);
+      housePhaseBtn.classList.toggle('has-active', hasPhase);
+      housePhaseBtn.setAttribute('aria-expanded', String(ui.housePhaseDrawerOpen));
+      housePhaseLabel.textContent = hasPhase ? getPhaseShortLabel(ui.housePhaseFilter) : 'Fas';
+    }
+
+    if (!isFloorplan) {
       renderHouseChecklist(building);
       const houseHasProgress = building.checklist.some((i) => {
         const st = getItemState(i.id);
@@ -1651,16 +1704,22 @@
       });
     });
 
-    // Kategorifilter (Alla | Vatten | Övrigt)
-    document.querySelectorAll('#categoryFilterBar .seg-btn').forEach((btn) => {
+    // Snabbfilter (Alla | Vatten | Övrigt)
+    document.querySelectorAll('#categoryFilterBar .quick-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         ui.categoryFilter = btn.dataset.category;
         renderAll();
       });
     });
 
-    // Fasfilter (huvudvy)
-    document.querySelectorAll('#phaseFilterBar .seg-btn').forEach((btn) => {
+    // Infällbar filterpanel (huvudvy)
+    document.getElementById('toggleFilterDrawerBtn').addEventListener('click', () => {
+      ui.filterDrawerOpen = !ui.filterDrawerOpen;
+      renderShutdownControlsAndSummary();
+    });
+
+    // Fasfilter (i filterpanelen)
+    document.querySelectorAll('#phaseFilterBar .mini-chip').forEach((btn) => {
       btn.addEventListener('click', () => {
         ui.phaseFilter = btn.dataset.phase;
         renderAll();
@@ -1682,12 +1741,14 @@
     document.querySelectorAll('[data-rem-group]').forEach((btn) => {
       btn.addEventListener('click', () => {
         ui.remainingGroupBy = btn.dataset.remGroup;
+        renderShutdownControlsAndSummary();
         renderRemainingView();
       });
     });
 
     document.getElementById('toggleRemainingOptionalBtn').addEventListener('click', () => {
       ui.showOptionalInRemaining = !ui.showOptionalInRemaining;
+      renderShutdownControlsAndSummary();
       renderRemainingView();
     });
 
@@ -1774,24 +1835,28 @@
       showToast('Kartpositioner återställda till standard');
     });
 
-    // Husmodalens inre flikar, kategori- & fasfilter
-    document.querySelectorAll('#houseInnerTabBar .seg-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        ui.houseInnerTab = btn.dataset.houseTab;
-        renderHouseModal();
-      });
+    // Husmodalens Planlösning-knapp, snabbfilter & infällbara fasfilter
+    document.getElementById('toggleHouseFloorplanBtn').addEventListener('click', () => {
+      ui.houseInnerTab = ui.houseInnerTab === 'floorplan' ? 'checklist' : 'floorplan';
+      renderHouseModal();
     });
 
-    document.querySelectorAll('#houseCategoryFilterBar .seg-btn').forEach((btn) => {
+    document.querySelectorAll('#houseCategoryFilterBar .quick-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         ui.houseCategoryFilter = btn.dataset.houseCategory;
         renderHouseModal();
       });
     });
 
-    document.querySelectorAll('#housePhaseFilterBar .seg-btn').forEach((btn) => {
+    document.getElementById('toggleHousePhaseBtn').addEventListener('click', () => {
+      ui.housePhaseDrawerOpen = !ui.housePhaseDrawerOpen;
+      renderHouseModal();
+    });
+
+    document.querySelectorAll('#housePhaseFilterBar .mini-chip').forEach((btn) => {
       btn.addEventListener('click', () => {
         ui.housePhaseFilter = btn.dataset.housePhase;
+        ui.housePhaseDrawerOpen = false;
         renderHouseModal();
       });
     });

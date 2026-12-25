@@ -1040,8 +1040,195 @@ html[data-theme="dark"] .building-group.is-selected-cal .building-badge-stat { f
 }
 
 /* ==========================================================================
-   Remaining ("Kvar att göra") View & Checklists
+   Compact Filter Strip, Collapsible Filter Drawer & Checklists
    ========================================================================== */
+
+.quick-filter-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quick-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.quick-pill {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.81rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.quick-pill:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.quick-pill.is-active {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: #FFFFFF;
+}
+
+.filter-drawer-btn {
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.filter-drawer-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.filter-drawer-btn.is-open,
+.filter-drawer-btn.has-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.filter-drawer {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-drawer-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-drawer-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  min-width: 44px;
+  flex-shrink: 0;
+}
+
+.filter-drawer-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mini-chip {
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mini-chip:hover {
+  color: var(--text);
+}
+
+.mini-chip.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+/* Kompakt husmodal-header (status + räknare + Planlösning i en rad) */
+.house-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.house-count-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--idle-bg);
+  color: var(--idle-text);
+  border: 1px solid var(--idle-border);
+  flex-shrink: 0;
+}
+
+.house-count-pill.yellow {
+  background: var(--status-yellow-soft);
+  border-color: var(--status-yellow-border);
+  color: var(--status-yellow);
+}
+
+.house-count-pill.green {
+  background: var(--status-green-soft);
+  border-color: var(--status-green-border);
+  color: var(--status-green);
+}
+
+.house-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.header-mini-btn {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.header-mini-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.header-mini-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
 
 .remaining-toolbar {
   display: flex;

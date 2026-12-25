@@ -26,7 +26,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=3.2" />
+  <link rel="stylesheet" href="style.css?v=3.3" />
 </head>
 <body>
   <div class="app-shell">
@@ -77,35 +77,6 @@
          FLIK 1: STUGAVSTÄNGNING
          ================================================================ -->
     <main id="panelShutdown" class="tab-panel is-active" aria-label="Stugavstängning">
-      <!-- Kategorifilter: Alla | Vatten | Övrigt -->
-      <div class="segmented-control" role="tablist" aria-label="Filtrera på vattenhantering eller övrigt" id="categoryFilterBar">
-        <button type="button" class="seg-btn is-active" data-category="all" role="tab" aria-selected="true">
-          Alla
-        </button>
-        <button type="button" class="seg-btn" data-category="water" role="tab" aria-selected="false">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-          </svg>
-          <span>Vatten</span>
-        </button>
-        <button type="button" class="seg-btn" data-category="other" role="tab" aria-selected="false">
-          Övrigt
-        </button>
-      </div>
-
-      <!-- Fasfilter (kompakt) -->
-      <div class="segmented-control is-compact" role="tablist" aria-label="Filtrera på avstängningsfas" id="phaseFilterBar">
-        <button type="button" class="seg-btn is-active" data-phase="all" role="tab" aria-selected="true">
-          Alla faser
-        </button>
-        <button type="button" class="seg-btn" data-phase="runda1" role="tab" aria-selected="false">
-          Runda 1: Tömning
-        </button>
-        <button type="button" class="seg-btn" data-phase="runda2" role="tab" aria-selected="false">
-          Runda 2: Kontroll
-        </button>
-      </div>
-
       <!-- Vyväljare: Tomtkarta | Kvar att göra -->
       <div class="segmented-control cols-2" role="tablist" aria-label="Välj visning" id="shutdownSubViewBar">
         <button type="button" class="seg-btn is-active" data-subview="map" role="tab" aria-selected="true">
@@ -115,6 +86,60 @@
           <span>Kvar att göra</span>
           <span id="remainingCountPill" class="seg-badge">0</span>
         </button>
+      </div>
+
+      <!-- Kompakt enrads-filter: Alla | Vatten | Övrigt + infällbar Filter-knapp -->
+      <div class="quick-filter-strip">
+        <div class="quick-pills" role="tablist" aria-label="Filtrera på vatten eller övrigt" id="categoryFilterBar">
+          <button type="button" class="quick-pill is-active" data-category="all" role="tab" aria-selected="true">Alla</button>
+          <button type="button" class="quick-pill" data-category="water" role="tab" aria-selected="false">Vatten</button>
+          <button type="button" class="quick-pill" data-category="other" role="tab" aria-selected="false">Övrigt</button>
+        </div>
+
+        <button
+          type="button"
+          id="toggleFilterDrawerBtn"
+          class="filter-drawer-btn"
+          aria-expanded="false"
+          aria-controls="shutdownFilterDrawer"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="7" y1="12" x2="17" y2="12" />
+            <line x1="10" y1="18" x2="14" y2="18" />
+          </svg>
+          <span id="filterDrawerBtnLabel">Filter</span>
+        </button>
+      </div>
+
+      <!-- Infällbar filterpanel (stängd som standard så fokus ligger på uppgifterna) -->
+      <div id="shutdownFilterDrawer" class="filter-drawer" style="display: none;" aria-label="Fler filter och sortering">
+        <div class="filter-drawer-row">
+          <span class="filter-drawer-label">Fas</span>
+          <div class="filter-drawer-chips" role="tablist" aria-label="Filtrera på avstängningsfas" id="phaseFilterBar">
+            <button type="button" class="mini-chip is-active" data-phase="all" role="tab" aria-selected="true">Alla</button>
+            <button type="button" class="mini-chip" data-phase="runda1" role="tab" aria-selected="false">Runda 1</button>
+            <button type="button" class="mini-chip" data-phase="runda2" role="tab" aria-selected="false">Runda 2</button>
+          </div>
+        </div>
+
+        <div id="remainingGroupRow" class="filter-drawer-row" style="display: none;">
+          <span class="filter-drawer-label">Visa</span>
+          <div class="filter-drawer-chips" role="group" aria-label="Gruppering">
+            <button type="button" class="mini-chip is-active" data-rem-group="department">Kategori</button>
+            <button type="button" class="mini-chip" data-rem-group="building">Hus</button>
+            <button type="button" class="mini-chip" data-rem-group="phase">Fas</button>
+          </div>
+        </div>
+
+        <div id="remainingOptionalRow" class="filter-drawer-row" style="display: none;">
+          <span class="filter-drawer-label">Valfria</span>
+          <div class="filter-drawer-chips">
+            <button type="button" id="toggleRemainingOptionalBtn" class="mini-chip" aria-pressed="false">
+              Visa valfria punkter
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- Kalibreringspanel (visas endast i kalibreringsläge) -->
@@ -228,17 +253,6 @@
 
       <!-- DELVY B: Kvar att göra -->
       <section id="remainingSubView" class="map-section" style="display: none;" aria-label="Kvar att göra">
-        <div class="remaining-toolbar">
-          <div class="chip-toggle-group" role="group" aria-label="Gruppering">
-            <button type="button" class="filter-chip is-active" data-rem-group="department">Per kategori</button>
-            <button type="button" class="filter-chip" data-rem-group="building">Per hus</button>
-            <button type="button" class="filter-chip" data-rem-group="phase">Per fas</button>
-          </div>
-          <button type="button" id="toggleRemainingOptionalBtn" class="filter-chip" aria-pressed="false">
-            Visa valfria
-          </button>
-        </div>
-
         <div id="remainingListContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
         <div id="remainingCheckedContainer"></div>
       </section>
@@ -399,41 +413,58 @@
   <div id="houseModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="houseModalTitle">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div>
-          <h2 id="houseModalTitle" class="modal-title">Hus</h2>
+        <div style="min-width:0;">
+          <div class="house-title-row">
+            <span id="houseStatusDot" class="status-dot red" aria-hidden="true"></span>
+            <h2 id="houseModalTitle" class="modal-title">Hus</h2>
+            <span id="houseStatusCount" class="house-count-pill">0/0</span>
+          </div>
           <p id="houseModalSubtitle" class="modal-subtitle"></p>
         </div>
-        <button type="button" class="modal-close-btn" data-close-modal="houseModal" aria-label="Stäng">✕</button>
+        <div class="house-header-actions">
+          <button type="button" id="toggleHouseFloorplanBtn" class="header-mini-btn" aria-pressed="false">
+            Planlösning
+          </button>
+          <button type="button" class="modal-close-btn" data-close-modal="houseModal" aria-label="Stäng">✕</button>
+        </div>
       </div>
 
       <div class="modal-body">
-        <div id="houseStatusBanner" class="status-banner red">
-          <span id="houseStatusText">Ej påbörjad</span>
-          <span id="houseStatusCount">0 / 0</span>
-        </div>
-
-        <!-- Husflikar: Checklista | Planlösning -->
-        <div class="segmented-control cols-2" role="tablist" aria-label="Husvy" id="houseInnerTabBar">
-          <button type="button" class="seg-btn is-active" data-house-tab="checklist" role="tab" aria-selected="true">
-            Checklista
-          </button>
-          <button type="button" class="seg-btn" data-house-tab="floorplan" role="tab" aria-selected="false">
-            Planlösning
-          </button>
-        </div>
-
         <!-- Checklista-innehåll -->
         <div id="houseChecklistPanel" style="display:flex;flex-direction:column;gap:10px;">
-          <div class="segmented-control" role="tablist" aria-label="Kategorifilter i husvy" id="houseCategoryFilterBar">
-            <button type="button" class="seg-btn is-active" data-house-category="all">Alla</button>
-            <button type="button" class="seg-btn" data-house-category="water">Vatten</button>
-            <button type="button" class="seg-btn" data-house-category="other">Övrigt</button>
+          <div class="quick-filter-strip">
+            <div class="quick-pills" role="tablist" aria-label="Filtrera på vatten eller övrigt i husvy" id="houseCategoryFilterBar">
+              <button type="button" class="quick-pill is-active" data-house-category="all">Alla</button>
+              <button type="button" class="quick-pill" data-house-category="water">Vatten</button>
+              <button type="button" class="quick-pill" data-house-category="other">Övrigt</button>
+            </div>
+            <button
+              type="button"
+              id="toggleHousePhaseBtn"
+              class="filter-drawer-btn"
+              aria-expanded="false"
+              aria-controls="housePhaseDrawer"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="7" y1="12" x2="17" y2="12" />
+                <line x1="10" y1="18" x2="14" y2="18" />
+              </svg>
+              <span id="housePhaseBtnLabel">Fas</span>
+            </button>
           </div>
-          <div class="segmented-control is-compact" role="tablist" aria-label="Fasfilter i husvy" id="housePhaseFilterBar">
-            <button type="button" class="seg-btn is-active" data-house-phase="all">Alla faser</button>
-            <button type="button" class="seg-btn" data-house-phase="runda1">Runda 1</button>
-            <button type="button" class="seg-btn" data-house-phase="runda2">Runda 2</button>
+
+          <div id="housePhaseDrawer" class="filter-drawer" style="display: none;" aria-label="Filtrera på avstängningsfas">
+            <div class="filter-drawer-row">
+              <span class="filter-drawer-label">Fas</span>
+              <div class="filter-drawer-chips" role="tablist" id="housePhaseFilterBar">
+                <button type="button" class="mini-chip is-active" data-house-phase="all">Alla</button>
+                <button type="button" class="mini-chip" data-house-phase="runda1">Runda 1</button>
+                <button type="button" class="mini-chip" data-house-phase="runda2">Runda 2</button>
+              </div>
+            </div>
           </div>
+
           <div id="houseChecklistContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
           <div id="houseCheckedContainer"></div>
           <div id="houseResetRow" style="display:flex;justify-content:flex-end;padding-top:4px;">
@@ -638,7 +669,7 @@
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=3.2"></script>
-  <script src="app.js?v=3.2"></script>
+  <script src="config.js?v=3.3"></script>
+  <script src="app.js?v=3.3"></script>
 </body>
 </html>
