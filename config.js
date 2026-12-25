@@ -10,7 +10,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '3.6',
+  appVersion: '3.7',
 
   // Tomtkartans bildfiler (balanserat beskurna 780 x 800 med plats för statusrad längst ner)
   map: {
@@ -123,8 +123,8 @@ window.STUGA_CONFIG = {
           category: 'water',
           department: 'vatten',
           order: 10,
-          zone: 'Under huset (till höger)',
-          text: 'Först: Stäng ballofixkranen för vattnet ned till bastustugan (sitter till höger under Storstugan – bryter även matningen vidare till Joakims stuga)',
+          zone: 'Under huset (höger)',
+          text: 'Stäng ballofixkranen till bastustugan (till höger under Storstugan – bryter även Joakims stuga)',
           optional: false
         },
         {
@@ -134,7 +134,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 20,
           zone: 'Pumphuset',
-          text: 'Bryt strömmen / stäng av vattenpumpen i pumphuset (egen ingång bakom Storstugan)',
+          text: 'Stäng av vattenpumpen i pumphuset',
           optional: false
         },
         {
@@ -144,7 +144,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 30,
           zone: 'Kök',
-          text: 'Öppna kökskranen (varmt & kallt) innan hydroforen töms för att släppa ut tryck och dränera ledningarna',
+          text: 'Öppna kökskranen (varmt & kallt) före hydrofortömning',
           optional: false
         },
         {
@@ -154,7 +154,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 31,
           zone: 'Toalett',
-          text: 'Öppna handfatskranen (varmt & kallt) innan hydroforen töms så rören dräneras',
+          text: 'Öppna handfatskranen (varmt & kallt) före hydrofortömning',
           optional: false
         },
         {
@@ -164,7 +164,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 50,
           zone: 'Pumphuset (lägsta punkt)',
-          text: 'Töm hydroforen och öppna kallvattentömningen under hydroforen i pumphuset (efter att kranarna i Storstugan, Andreas stuga och Förråd är öppnade)',
+          text: 'Töm hydroforen via kallvattentömningen under den (efter öppnade kranar)',
           optional: false
         },
         {
@@ -174,7 +174,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 52,
           zone: 'Pumphuset (lägsta punkt)',
-          text: 'Slå av strömmen och töm varmvattenberedaren via tömningskranen på sidan av beredaren i pumphuset (försörjer Storstugan & Andreas hus)',
+          text: 'Stäng av och töm varmvattenberedaren i pumphuset (kran på sidan)',
           optional: false
         },
         {
@@ -193,8 +193,8 @@ window.STUGA_CONFIG = {
           category: 'water',
           department: 'vatten',
           order: 70,
-          zone: 'Under huset (sist vid tömning)',
-          text: 'Sist vid tömning: Öppna ballofixkranen mellan Storstugan och Bastustugan (sitter till höger under Storstugan)',
+          zone: 'Under huset (sist)',
+          text: 'Sist vid tömning: öppna ballofixkranen till bastustugan (till höger under Storstugan)',
           optional: false
         },
         {
@@ -204,7 +204,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 90,
           zone: 'Toalett',
-          text: 'Häll spolarvätska i handfatets vattenlås samt en skvätt i Separettens urinavlopp',
+          text: 'Spolarvätska i handfatets vattenlås och Separettens urinavlopp',
           optional: false
         },
         {
@@ -214,7 +214,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 90,
           zone: 'Kök',
-          text: 'Häll spolarvätska i kökets diskho / vattenlås',
+          text: 'Spolarvätska i kökets diskho / vattenlås',
           optional: false
         },
         {
@@ -224,7 +224,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 95,
           zone: 'Pumphuset',
-          text: 'Slutkontroll i pumphuset (hydrofor & varmvattenberedare avtappade, rätt ventilläge), kolla borrhålet bakom pumphuset och stäng pumphusdörren',
+          text: 'Slutkontroll pumphus & borrhål bakom pumphuset, stäng dörren',
           optional: false
         },
         // --- TOALETT & SEPARETT ---
@@ -234,7 +234,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'toalett',
           zone: 'Toalett',
-          text: 'Töm latrinbehållaren i Husqvarna Separetten, rengör och spola igenom urinskålen',
+          text: 'Töm Husqvarna Separetten, rengör och spola urinskålen',
           optional: false
         },
         // --- SOPHANTERING & KÖK ---
@@ -244,7 +244,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'sopor',
           zone: 'Kök',
-          text: 'Töm kyl, frys och skafferi – torka ur och lämna kyl-/frysdörrar på glänt',
+          text: 'Töm kyl, frys och skafferi – lämna dörrar på glänt',
           optional: false
         },
         {
@@ -252,8 +252,8 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'other',
           department: 'sopor',
-          zone: 'Kök & allmänt',
-          text: 'Töm sopor och kompost och ta med hem',
+          zone: 'Kök',
+          text: 'Töm sopor och kompost',
           optional: false
         },
         // --- SKADEDJURSBEKÄMPNING ---
@@ -263,7 +263,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'skadedjur',
           zone: 'Kök & skafferi',
-          text: 'Lägg ut råttbekämpning / fällor i kök, skafferi och vid rörgenomföringar',
+          text: 'Lägg ut råttbekämpning i kök, skafferi och vid rörgenomföringar',
           optional: false
         },
         {
@@ -272,7 +272,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'skadedjur',
           zone: 'Under huset',
-          text: 'Inspektera krypgrund, rörisolering och stäng grundluckor / musgaller',
+          text: 'Kolla krypgrund, rörisolering och stäng grundluckor / musgaller',
           optional: true
         },
         // --- EL & LÅSNING ---
@@ -282,7 +282,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'el_las',
           zone: 'Lilla sovrummet',
-          text: 'Slå av huvudbrytaren i elcentralen i lilla sovrummet (bryter strömmen för alla hus)',
+          text: 'Slå av huvudbrytaren i elcentralen (lilla sovrummet – bryter alla hus)',
           optional: false
         },
         {
@@ -291,7 +291,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'el_las',
           zone: 'Allmänt',
-          text: 'Stäng spjäll, regla alla fönster och lås ytterdörrar',
+          text: 'Stäng spjäll, regla fönster och lås ytterdörrar',
           optional: false
         }
       ]
@@ -315,7 +315,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 15,
           zone: 'Förutsättning',
-          text: 'Först: Kontrollera att vattnet till bastustugan är avstängt (ballofixkranen till höger under Storstugan – krävs innan tömning av Bastu och Joakims stuga)',
+          text: 'Kolla att ballofixkranen till bastustugan är stängd (till höger under Storstugan)',
           optional: false
         },
         {
@@ -325,7 +325,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 36,
           zone: 'Utedusch',
-          text: 'Stäng av vattnet till uteduschen, skruva loss duschslang och munstycke samt öppna blandaren',
+          text: 'Utedusch: stäng vatten, lossa slang/munstycke och öppna blandaren',
           optional: false
         },
         {
@@ -335,7 +335,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 37,
           zone: 'Duschdel',
-          text: 'Öppna dusch- och handfatskran (varmt & kallt) och lägg ner duschslangen för dränering',
+          text: 'Öppna dusch- och handfatskran (varmt & kallt), lägg ner duschslangen',
           optional: false
         },
         {
@@ -345,7 +345,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 38,
           zone: 'Bastu',
-          text: 'Öppna kallvattenkranen i bastun så röret rinner ur',
+          text: 'Öppna kallvattenkranen i bastun',
           optional: false
         },
         {
@@ -355,7 +355,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 39,
           zone: 'Kök',
-          text: 'Öppna kökskranen (varmt & kallt) så ledningarna rinner ur',
+          text: 'Öppna kökskranen (varmt & kallt)',
           optional: false
         },
         {
@@ -375,7 +375,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 58,
           zone: 'Under huset (lägsta punkt)',
-          text: 'Öppna lägsta punkten under bastun för tömning av kall- och varmvatten',
+          text: 'Öppna kall- och varmvattentömningen under bastun',
           optional: false
         },
         {
@@ -385,7 +385,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 91,
           zone: 'Bastu',
-          text: 'Häll spolarvätska i bastuns avlopp och kontrollera att kallvattenkranen står öppen',
+          text: 'Spolarvätska i bastuns avlopp, kolla att kallvattenkranen är öppen',
           optional: false
         },
         {
@@ -395,7 +395,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 91,
           zone: 'Duschdel',
-          text: 'Häll spolarvätska i duschdelens golvbrunn, handfatets vattenlås samt en skvätt i Separettens urinavlopp',
+          text: 'Spolarvätska i golvbrunn, handfatets vattenlås och Separettens urinavlopp',
           optional: false
         },
         {
@@ -405,7 +405,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 91,
           zone: 'Kök',
-          text: 'Häll spolarvätska i kökets avlopp / vattenlås',
+          text: 'Spolarvätska i kökets avlopp / vattenlås',
           optional: false
         },
         {
@@ -415,7 +415,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 95,
           zone: 'Utedusch',
-          text: 'Slutkontroll utedusch: blandare öppen/dränerad och lösa delar inplockade',
+          text: 'Kolla utedusch: blandare öppen och lösa delar inplockade',
           optional: false
         },
         // --- TOALETT & SEPARETT ---
@@ -425,7 +425,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'toalett',
           zone: 'Duschdel',
-          text: 'Töm latrinbehållaren i Husqvarna Separetten (bredvid varmvattenberedaren), rengör och spola igenom urinskålen',
+          text: 'Töm Husqvarna Separetten (vid varmvattenberedaren), rengör och spola urinskålen',
           optional: false
         },
         // --- SOPHANTERING & KÖK ---
@@ -435,7 +435,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'sopor',
           zone: 'Bastu',
-          text: 'Töm hinkar / vattentunnor och töm asklådan i bastuaggregatet',
+          text: 'Töm hinkar, vattentunnor och asklådan i bastuaggregatet',
           optional: false
         },
         {
@@ -444,7 +444,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'sopor',
           zone: 'Kök',
-          text: 'Töm sopor, skåp och kyl i bastuhusets kök (lämna kyl på glänt)',
+          text: 'Töm sopor, skåp och kyl i köket (lämna kyl på glänt)',
           optional: false
         },
         // --- SKADEDJURSBEKÄMPNING ---
@@ -454,7 +454,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'skadedjur',
           zone: 'Kök & duschdel',
-          text: 'Lägg ut råttbekämpning och kontrollera musgaller i bastuhuset',
+          text: 'Lägg ut råttbekämpning och kolla musgaller',
           optional: false
         },
         {
@@ -463,7 +463,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'skadedjur',
           zone: 'Under huset',
-          text: 'Kontrollera krypgrund, vattenrör och stäng lucka under bastuhuset',
+          text: 'Kolla krypgrund, vattenrör och stäng lucka under bastuhuset',
           optional: true
         },
         // --- EL & LÅSNING ---
@@ -473,7 +473,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'el_las',
           zone: 'Kök',
-          text: 'Ställ elcentralen i bastuhusets kök i frånläge',
+          text: 'Ställ elcentralen i köket i frånläge',
           optional: false
         },
         {
@@ -482,7 +482,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'el_las',
           zone: 'Allmänt',
-          text: 'Kontrollera ventiler, stäng fönster och lås bastuhuset',
+          text: 'Kolla ventiler, stäng fönster och lås bastuhuset',
           optional: false
         }
       ]
@@ -506,7 +506,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 32,
           zone: 'Toalett',
-          text: 'Öppna handfatskranen (varmt & kallt) innan hydroforen töms så ledningarna rinner ur',
+          text: 'Öppna handfatskranen (varmt & kallt) före hydrofortömning',
           optional: false
         },
         {
@@ -516,7 +516,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 56,
           zone: 'Under huset (lägsta punkt)',
-          text: 'Öppna lägsta punkten under Andreas hus för tömning av kall- och varmvatten',
+          text: 'Öppna kall- och varmvattentömningen under Andreas hus',
           optional: false
         },
         {
@@ -526,7 +526,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 92,
           zone: 'Toalett',
-          text: 'Häll spolarvätska i handfatets vattenlås samt en skvätt i Separettens urinavlopp',
+          text: 'Spolarvätska i handfatets vattenlås och Separettens urinavlopp',
           optional: false
         },
         // --- TOALETT & SEPARETT ---
@@ -536,7 +536,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'toalett',
           zone: 'Toalett',
-          text: 'Töm latrinbehållaren i Separetten, rengör och spola igenom urinskålen',
+          text: 'Töm Separetten, rengör och spola urinskålen',
           optional: false
         },
         // --- SOPHANTERING & KÖK ---
@@ -556,7 +556,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'skadedjur',
           zone: 'Allmänt',
-          text: 'Lägg ut råttbekämpning och kontrollera tätningar mot möss',
+          text: 'Lägg ut råttbekämpning och kolla tätningar mot möss',
           optional: false
         },
         {
@@ -565,7 +565,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'skadedjur',
           zone: 'Under huset',
-          text: 'Kontrollera krypgrund och rörgenomföringar under stugan',
+          text: 'Kolla krypgrund och rörgenomföringar under stugan',
           optional: true
         },
         // --- EL & LÅSNING ---
@@ -599,7 +599,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 40,
           zone: 'Utekök',
-          text: 'Kontrollera att vattnet till bastustugan är avstängt (vattnet hit går via bastuhuset) och koppla loss ev. slang',
+          text: 'Kolla att vattnet till bastustugan är avstängt och lossa ev. slang',
           optional: false
         },
         {
@@ -609,7 +609,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 41,
           zone: 'Utekök',
-          text: 'Öppna kallvattenkranen i uteköket så röret töms helt',
+          text: 'Öppna kallvattenkranen i uteköket',
           optional: false
         },
         {
@@ -619,7 +619,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 59,
           zone: 'Under altanen (lägsta punkt)',
-          text: 'Öppna lägsta punkten under altanen på Joakims hus för tömning av kallvatten',
+          text: 'Öppna kallvattentömningen under altanen på Joakims hus',
           optional: false
         },
         {
@@ -629,7 +629,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 93,
           zone: 'Utekök',
-          text: 'Töm/frostsäkra ev. vattenlås eller avlopp vid uteköket och låt kranen stå öppen',
+          text: 'Frostsäkra avlopp vid uteköket och låt kranen stå öppen',
           optional: false
         },
         // --- SOPHANTERING & KÖK ---
@@ -638,8 +638,8 @@ window.STUGA_CONFIG = {
           phase: 'runda1',
           category: 'other',
           department: 'sopor',
-          zone: 'Utekök & allmänt',
-          text: 'Töm sopor, plocka in lösa prylar från uteköket och töm skåp',
+          zone: 'Utekök',
+          text: 'Töm sopor och skåp, plocka in lösa prylar från uteköket',
           optional: false
         },
         // --- SKADEDJURSBEKÄMPNING ---
@@ -649,7 +649,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'skadedjur',
           zone: 'Allmänt',
-          text: 'Lägg ut råttbekämpning och kontrollera att inget ätbart finns kvar',
+          text: 'Lägg ut råttbekämpning och kolla att inget ätbart finns kvar',
           optional: false
         },
         {
@@ -658,7 +658,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'skadedjur',
           zone: 'Under huset',
-          text: 'Kolla grund/plintar och skydd runt rör under stugan',
+          text: 'Kolla grund/plintar och rörskydd under stugan',
           optional: true
         },
         // --- EL & LÅSNING ---
@@ -668,7 +668,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'el_las',
           zone: 'Elcentral',
-          text: 'Ställ elcentralen i Joakims stuga i frånläge',
+          text: 'Ställ elcentralen i frånläge',
           optional: false
         },
         {
@@ -677,7 +677,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'el_las',
           zone: 'Allmänt',
-          text: 'Kontrollera fönster och lås Joakims stuga',
+          text: 'Kolla fönster och lås Joakims stuga',
           optional: false
         }
       ]
@@ -701,7 +701,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 33,
           zone: 'Kallvattenkran',
-          text: 'Kontrollera att vattnet från pumphuset är avstängt och koppla loss ev. trädgårdsslang',
+          text: 'Kolla att vattnet från pumphuset är avstängt och lossa ev. slang',
           optional: false
         },
         {
@@ -711,7 +711,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 34,
           zone: 'Kallvattenkran',
-          text: 'Öppna kallvattenkranen i förrådet innan hydroforen töms så ledningen rinner ur helt',
+          text: 'Öppna kallvattenkranen i förrådet före hydrofortömning',
           optional: false
         },
         {
@@ -721,7 +721,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 57,
           zone: 'Utsidan (lägsta punkt)',
-          text: 'Öppna lägsta punkten på utsidan av förrådet (under kranen) för tömning av kallvatten',
+          text: 'Öppna kallvattentömningen på utsidan under kranen',
           optional: false
         },
         {
@@ -731,7 +731,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 94,
           zone: 'Kallvattenkran',
-          text: 'Dubbelkolla att kallvattenkranen står öppen/dränerad och att inget droppar',
+          text: 'Kolla att kallvattenkranen står öppen och inte droppar',
           optional: false
         },
         // --- SOPHANTERING & KÖK ---
@@ -741,7 +741,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'sopor',
           zone: 'Förråd',
-          text: 'Ställ in redskap och ta hand om frostkänslig färg, lim eller vätskor',
+          text: 'Ställ in redskap, ta hand om frostkänslig färg/lim/vätskor',
           optional: false
         },
         // --- SKADEDJURSBEKÄMPNING ---
@@ -751,7 +751,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'skadedjur',
           zone: 'Förråd',
-          text: 'Lägg ut råttbekämpning i förrådet och se till att dörren sluter tätt',
+          text: 'Lägg ut råttbekämpning och kolla att dörren sluter tätt',
           optional: false
         },
         // --- EL & LÅSNING ---
@@ -761,7 +761,7 @@ window.STUGA_CONFIG = {
           category: 'other',
           department: 'el_las',
           zone: 'Allmänt',
-          text: 'Ta in ev. batterier som inte tål kyla och lås förrådet',
+          text: 'Ta in köldkänsliga batterier och lås förrådet',
           optional: false
         }
       ]
