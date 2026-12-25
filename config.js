@@ -10,7 +10,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '3.7',
+  appVersion: '3.8',
 
   // Tomtkartans bildfiler (balanserat beskurna 780 x 800 med plats för statusrad längst ner)
   map: {
@@ -124,7 +124,7 @@ window.STUGA_CONFIG = {
           department: 'vatten',
           order: 10,
           zone: 'Under huset (höger)',
-          text: 'Stäng ballofixkranen till bastustugan (till höger under Storstugan – bryter även Joakims stuga)',
+          text: 'Stäng ballofixkranen till bastustugan (till höger under Storstugan)',
           optional: false
         },
         {
