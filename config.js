@@ -9,7 +9,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '2.2',
+  appVersion: '2.3',
 
   // Tomtkartans bildfiler (balanserat beskurna 780 x 800 med plats för statusrad längst ner)
   map: {
@@ -72,15 +72,15 @@ window.STUGA_CONFIG = {
         {
           id: 'st-r1-2',
           phase: 'runda1',
-          zone: 'Pumphuset',
-          text: 'Töm hydroforen och öppna bottenventilen i pumphuset',
+          zone: 'Pumphuset (lägsta punkt)',
+          text: 'Töm hydroforen och öppna kallvattentömningen under hydroforen i pumphuset',
           optional: false
         },
         {
           id: 'st-r1-5',
           phase: 'runda1',
-          zone: 'Pumphuset',
-          text: 'Slå av strömmen och töm varmvattenberedaren i pumphuset',
+          zone: 'Pumphuset (lägsta punkt)',
+          text: 'Slå av strömmen och töm varmvattenberedaren via tömningskranen på sidan av beredaren i pumphuset',
           optional: false
         },
         {
@@ -225,6 +225,13 @@ window.STUGA_CONFIG = {
           text: 'Töm skåp och kyl samt öppna kökskranen (varmt & kallt) så ledningarna rinner ur',
           optional: false
         },
+        {
+          id: 'ba-opt-1',
+          phase: 'runda1',
+          zone: 'Under huset (lägsta punkt)',
+          text: 'Öppna lägsta punkten under bastun för tömning av kall- och varmvatten',
+          optional: false
+        },
         // Runda 2: Slutkontroll & frostskydd
         {
           id: 'ba-r2-1',
@@ -263,13 +270,6 @@ window.STUGA_CONFIG = {
         },
         // Valfria / Under huset
         {
-          id: 'ba-opt-1',
-          phase: 'runda1',
-          zone: 'Under huset',
-          text: 'Öppna avtappningsventil under bastuhuset och töm matarledning till utedusch/duschdel',
-          optional: true
-        },
-        {
           id: 'ba-opt-2',
           phase: 'runda2',
           zone: 'Under huset',
@@ -301,7 +301,14 @@ window.STUGA_CONFIG = {
           id: 'an-r1-2',
           phase: 'runda1',
           zone: 'Toalett',
-          text: 'Öppna handfatskranen (varmt & kallt) och töm ev. mindre varmvattenberedare',
+          text: 'Öppna handfatskranen (varmt & kallt) så ledningarna rinner ur',
+          optional: false
+        },
+        {
+          id: 'an-opt-1',
+          phase: 'runda1',
+          zone: 'Under huset (lägsta punkt)',
+          text: 'Öppna lägsta punkten under Andreas hus för tömning av kall- och varmvatten',
           optional: false
         },
         {
@@ -327,13 +334,6 @@ window.STUGA_CONFIG = {
           optional: false
         },
         // Valfria / Under huset
-        {
-          id: 'an-opt-1',
-          phase: 'runda1',
-          zone: 'Under huset',
-          text: 'Öppna ev. dräneringskran under Andreas stuga',
-          optional: true
-        },
         {
           id: 'an-opt-2',
           phase: 'runda2',
@@ -370,6 +370,13 @@ window.STUGA_CONFIG = {
           optional: false
         },
         {
+          id: 'jo-opt-1',
+          phase: 'runda1',
+          zone: 'Under altanen (lägsta punkt)',
+          text: 'Öppna lägsta punkten under altanen på Joakims hus för tömning av kallvatten',
+          optional: false
+        },
+        {
           id: 'jo-r1-3',
           phase: 'runda1',
           zone: 'Allmänt',
@@ -392,13 +399,6 @@ window.STUGA_CONFIG = {
           optional: false
         },
         // Valfria / Under huset
-        {
-          id: 'jo-opt-1',
-          phase: 'runda1',
-          zone: 'Under huset',
-          text: 'Kontrollera och töm kallvattenledning/avtappning under Joakims stuga',
-          optional: true
-        },
         {
           id: 'jo-opt-2',
           phase: 'runda2',
@@ -435,6 +435,13 @@ window.STUGA_CONFIG = {
           optional: false
         },
         {
+          id: 'fo-opt-1',
+          phase: 'runda1',
+          zone: 'Utsidan (lägsta punkt)',
+          text: 'Öppna lägsta punkten på utsidan av förrådet (under kranen) för tömning av kallvatten',
+          optional: false
+        },
+        {
           id: 'fo-r1-3',
           phase: 'runda1',
           zone: 'Allmänt',
@@ -455,14 +462,6 @@ window.STUGA_CONFIG = {
           zone: 'Allmänt',
           text: 'Koppla ur batteriladdare/el, släck belysning och lås förrådet',
           optional: false
-        },
-        // Valfria / Under huset
-        {
-          id: 'fo-opt-1',
-          phase: 'runda1',
-          zone: 'Under huset',
-          text: 'Kontrollera ev. dräneringsventil för kallvattenröret under förrådet',
-          optional: true
         }
       ]
     }
