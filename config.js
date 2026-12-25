@@ -10,7 +10,7 @@
  */
 
 window.STUGA_CONFIG = {
-  appVersion: '3.3',
+  appVersion: '3.4',
 
   // Tomtkartans bildfiler (balanserat beskurna 780 x 800 med plats för statusrad längst ner)
   map: {
@@ -74,7 +74,7 @@ window.STUGA_CONFIG = {
     },
     {
       id: 'el_las',
-      label: 'El, värme & låsning',
+      label: 'El & låsning',
       category: 'other',
       iconSvg:
         '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -264,14 +264,14 @@ window.STUGA_CONFIG = {
           text: 'Inspektera krypgrund, rörisolering och stäng grundluckor / musgaller',
           optional: true
         },
-        // --- EL, VÄRME & LÅSNING ---
+        // --- EL & LÅSNING ---
         {
           id: 'st-r2-4',
           phase: 'runda2',
           category: 'other',
           department: 'el_las',
-          zone: 'Allmänt',
-          text: 'Dra ur kaffebryggare / småelektronik och ställ element, fläkt och elcentral i vinterläge',
+          zone: 'Lilla sovrummet',
+          text: 'Stäng av elen helt i elcentralen i lilla sovrummet (bryter strömmen för alla hus under vintern)',
           optional: false
         },
         {
@@ -444,14 +444,14 @@ window.STUGA_CONFIG = {
           text: 'Kontrollera krypgrund, vattenrör och stäng lucka under bastuhuset',
           optional: true
         },
-        // --- EL, VÄRME & LÅSNING ---
+        // --- EL & LÅSNING ---
         {
           id: 'ba-r2-5',
           phase: 'runda2',
           category: 'other',
           department: 'el_las',
           zone: 'Allmänt',
-          text: 'Slå av el/värme och fläkt, kontrollera ventiler, stäng fönster och lås bastuhuset',
+          text: 'Kontrollera ventiler, stäng fönster och lås bastuhuset',
           optional: false
         }
       ]
@@ -534,14 +534,14 @@ window.STUGA_CONFIG = {
           text: 'Kontrollera krypgrund och rörgenomföringar under stugan',
           optional: true
         },
-        // --- EL, VÄRME & LÅSNING ---
+        // --- EL & LÅSNING ---
         {
           id: 'an-r2-2',
           phase: 'runda2',
           category: 'other',
           department: 'el_las',
           zone: 'Allmänt',
-          text: 'Dra ur kontakter, ställ element och fläkt i vinterläge, stäng fönster och lås Andreas stuga',
+          text: 'Stäng fönster och lås Andreas stuga',
           optional: false
         }
       ]
@@ -623,14 +623,14 @@ window.STUGA_CONFIG = {
           text: 'Kolla grund/plintar och skydd runt rör under stugan',
           optional: true
         },
-        // --- EL, VÄRME & LÅSNING ---
+        // --- EL & LÅSNING ---
         {
           id: 'jo-r2-2',
           phase: 'runda2',
           category: 'other',
           department: 'el_las',
           zone: 'Allmänt',
-          text: 'Dra ur elkontakter, stäng av el/element, kontrollera fönster och lås Joakims stuga',
+          text: 'Kontrollera fönster och lås Joakims stuga',
           optional: false
         }
       ]
@@ -703,14 +703,14 @@ window.STUGA_CONFIG = {
           text: 'Lägg ut råttbekämpning i förrådet och se till att dörren sluter tätt',
           optional: false
         },
-        // --- EL, VÄRME & LÅSNING ---
+        // --- EL & LÅSNING ---
         {
           id: 'fo-r2-2',
           phase: 'runda2',
           category: 'other',
           department: 'el_las',
           zone: 'Allmänt',
-          text: 'Koppla ur batteriladdare/el, släck belysning och lås förrådet',
+          text: 'Ta in ev. batterier som inte tål kyla och lås förrådet',
           optional: false
         }
       ]
